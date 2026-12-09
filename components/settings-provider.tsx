@@ -15,10 +15,13 @@ const SettingsContext = React.createContext<SettingsContextValue | null>(null);
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = React.useState<ReaderSettings>(DEFAULT_SETTINGS);
   const [hydrated, setHydrated] = React.useState(false);
+  const settingsRef = React.useRef(settings);
 
   React.useEffect(() => {
     const sync = () => {
-      setSettings(readSettings());
+      const next = readSettings();
+      settingsRef.current = next;
+      setSettings(next);
       setHydrated(true);
     };
     sync();
@@ -30,11 +33,10 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   }, [settings.fontSize]);
 
   const updateSettings = React.useCallback((patch: Partial<ReaderSettings>) => {
-    setSettings((current) => {
-      const next = { ...current, ...patch };
-      writeSettings(next);
-      return next;
-    });
+    const next = { ...settingsRef.current, ...patch };
+    settingsRef.current = next;
+    setSettings(next);
+    writeSettings(next);
   }, []);
 
   return (

@@ -1,6 +1,6 @@
 import type { LanguageCode, Verse, VerseTranslations } from "@/lib/types";
 
-const SPEAKER_SUFFIX = "उवाच";
+const SPEAKER_PATTERN = /(?:उवाच|भगवानुवाच)$/;
 
 export interface VerseTranslation {
   text: string;
@@ -42,7 +42,7 @@ export function splitSanskrit(text: string) {
     .filter(Boolean)
     .map((line) => ({
       text: line,
-      speaker: line.endsWith(SPEAKER_SUFFIX),
+      speaker: SPEAKER_PATTERN.test(line),
     }));
 }
 

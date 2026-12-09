@@ -49,7 +49,8 @@ function write(key: string, value: unknown) {
 }
 
 export function readBookmarks(): Bookmark[] {
-  return read<Bookmark[]>(KEYS.bookmarks, []);
+  const value = read<unknown>(KEYS.bookmarks, []);
+  return Array.isArray(value) ? (value as Bookmark[]) : [];
 }
 
 export function writeBookmarks(bookmarks: Bookmark[]) {
@@ -74,7 +75,13 @@ export function updateBookmarkNote(id: string, note: string) {
 }
 
 export function readProgress(): ReadingProgress {
-  return read<ReadingProgress>(KEYS.progress, { read: {}, lastRead: null });
+  const value = read<Partial<ReadingProgress> | null>(KEYS.progress, null);
+  const readState =
+    value && typeof value.read === "object" && value.read !== null ? value.read : {};
+  return {
+    read: readState,
+    lastRead: value?.lastRead ?? null,
+  };
 }
 
 export function writeProgress(progress: ReadingProgress) {
@@ -104,7 +111,11 @@ export function countRead(slug: string, ids: string[]) {
 }
 
 export function readSettings(): ReaderSettings {
-  return { ...DEFAULT_SETTINGS, ...read<Partial<ReaderSettings>>(KEYS.settings, {}) };
+  const value = read<Partial<ReaderSettings> | null>(KEYS.settings, null);
+  return {
+    ...DEFAULT_SETTINGS,
+    ...(value && typeof value === "object" ? value : {}),
+  };
 }
 
 export function writeSettings(settings: ReaderSettings) {

@@ -81,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${literata.variable} ${devanagari.variable}`}
     >
       <body className="flex min-h-svh flex-col">
