@@ -12,16 +12,15 @@ export function SearchFilters({
   return (
     <div className="mt-6">
       <ToggleGroup
-        type="single"
-        value={filter}
-        onValueChange={(value) => value && onFilterChange(value)}
+        value={[filter]}
+        onValueChange={(next) => next[0] && onFilterChange(next[0])}
         size="sm"
         className="flex w-full flex-wrap justify-start gap-x-5 gap-y-2"
         aria-label="Filter by scripture"
       >
         <ToggleGroupItem
           value="all"
-          className="text-muted-foreground hover:text-foreground data-[state=on]:text-foreground data-[state=on]:decoration-primary h-auto rounded-none px-0 text-sm underline-offset-8 hover:bg-transparent hover:underline data-[state=on]:bg-transparent data-[state=on]:underline data-[state=on]:decoration-2"
+          className="text-muted-foreground hover:text-foreground aria-pressed:text-foreground aria-pressed:decoration-primary h-auto rounded-none px-0 text-sm underline-offset-8 hover:bg-transparent hover:underline aria-pressed:bg-transparent aria-pressed:underline aria-pressed:decoration-2"
         >
           All texts
         </ToggleGroupItem>
@@ -29,7 +28,7 @@ export function SearchFilters({
           <ToggleGroupItem
             key={scripture.slug}
             value={scripture.slug}
-            className="text-muted-foreground hover:text-foreground data-[state=on]:text-foreground data-[state=on]:decoration-primary h-auto rounded-none px-0 text-sm underline-offset-8 hover:bg-transparent hover:underline data-[state=on]:bg-transparent data-[state=on]:underline data-[state=on]:decoration-2"
+            className="text-muted-foreground hover:text-foreground aria-pressed:text-foreground aria-pressed:decoration-primary h-auto rounded-none px-0 text-sm underline-offset-8 hover:bg-transparent hover:underline aria-pressed:bg-transparent aria-pressed:underline aria-pressed:decoration-2"
           >
             {scripture.title}
           </ToggleGroupItem>

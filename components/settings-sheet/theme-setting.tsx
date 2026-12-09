@@ -21,9 +21,8 @@ export function ThemeSetting({
         Theme
       </h3>
       <ToggleGroup
-        type="single"
-        value={value}
-        onValueChange={onChange}
+        value={[value]}
+        onValueChange={(next) => next[0] && onChange(next[0])}
         variant="outline"
         className="grid w-full grid-cols-3"
         aria-label="Color theme"
@@ -32,7 +31,7 @@ export function ThemeSetting({
           <ToggleGroupItem
             key={theme.value}
             value={theme.value}
-            className="data-[state=on]:border-primary data-[state=on]:bg-primary/10"
+            className="aria-pressed:border-primary aria-pressed:bg-primary/10"
           >
             {theme.label}
           </ToggleGroupItem>

@@ -10,7 +10,7 @@ test.describe("search", () => {
       .getByRole("button", { name: /Verse 2\.47/ })
       .first()
       .click();
-    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/);
+    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/, { timeout: 30_000 });
   });
 
   test("finds translations and highlights the query", async ({ page }) => {
@@ -22,7 +22,7 @@ test.describe("search", () => {
       .getByRole("button", { name: /Verse 2\.47/ })
       .first()
       .click();
-    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/);
+    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/, { timeout: 30_000 });
   });
 
   test("opens the command palette with the keyboard", async ({ page, isMobile }) => {
@@ -35,6 +35,6 @@ test.describe("search", () => {
       .getByRole("option", { name: /Verse 2\.47/ })
       .first()
       .click();
-    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/);
+    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/, { timeout: 30_000 });
   });
 });

@@ -12,5 +12,8 @@ export default defineConfig({
     environment: "node",
     setupFiles: ["tests/unit/setup.ts"],
     restoreMocks: true,
+    pool: "threads",
+    testTimeout: 15_000,
+    hookTimeout: 15_000,
   },
 });

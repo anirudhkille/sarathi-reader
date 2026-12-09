@@ -14,25 +14,19 @@ export function WordMeanings({ value }: { value?: string }) {
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="mt-8">
       <div className="border-y py-4">
-        <CollapsibleTrigger asChild>
-          <button
-            type="button"
-            className="flex w-full items-center justify-between gap-3 text-left"
-            aria-expanded={open}
-          >
-            <span className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
-              <Languages className="size-4" />
-              Word meanings
-            </span>
-            <ChevronDown
-              className={cn(
-                "text-muted-foreground size-4 transition-transform duration-300",
-                open && "rotate-180",
-              )}
-            />
-          </button>
+        <CollapsibleTrigger className="flex w-full items-center justify-between gap-3 text-left">
+          <span className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
+            <Languages className="size-4" />
+            Word meanings
+          </span>
+          <ChevronDown
+            className={cn(
+              "text-muted-foreground size-4 transition-transform duration-300",
+              open && "rotate-180",
+            )}
+          />
         </CollapsibleTrigger>
-        <CollapsibleContent>
+        <CollapsibleContent className="h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0">
           <dl className="divide-border mt-4 divide-y">
             {meanings.map((meaning, index) => (
               <div

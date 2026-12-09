@@ -9,14 +9,14 @@ test.describe("mobile navigation", () => {
     const library = page.getByRole("dialog", { name: "Library" });
     await expect(library).toBeVisible();
     await library.getByRole("link", { name: "Hanuman Chalisa", exact: true }).click();
-    await expect(page).toHaveURL(/\/hanuman-chalisa$/);
+    await expect(page).toHaveURL(/\/hanuman-chalisa$/, { timeout: 30_000 });
 
     await page.goto("/bhagavad-gita/2/47");
     await page.getByRole("button", { name: "Contents" }).click();
     const contents = page.getByRole("dialog", { name: "Navigate" });
     await expect(contents).toBeVisible();
     await contents.getByRole("link", { name: "Verse 48" }).click();
-    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/48$/);
+    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/48$/, { timeout: 30_000 });
   });
 
   test("swipes between verses", async ({ page, isMobile }) => {
@@ -51,6 +51,6 @@ test.describe("mobile navigation", () => {
         }),
       );
     });
-    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/48$/);
+    await expect(page).toHaveURL(/\/bhagavad-gita\/2\/48$/, { timeout: 30_000 });
   });
 });

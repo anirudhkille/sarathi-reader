@@ -29,9 +29,8 @@ export function BookmarkToolbar({
       </div>
       <div className="no-scrollbar overflow-x-auto pb-1">
         <ToggleGroup
-          type="single"
-          value={filter}
-          onValueChange={(value) => value && onFilterChange(value)}
+          value={[filter]}
+          onValueChange={(next) => next[0] && onFilterChange(next[0])}
           size="sm"
           className="w-max"
           aria-label="Filter bookmarks by scripture"

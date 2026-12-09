@@ -6,10 +6,10 @@ test.describe("reading settings", () => {
     await page.goto("/bhagavad-gita/2/47");
     await openSettings(page);
 
-    await page.getByRole("radio", { name: "Sepia", exact: true }).click();
+    await page.getByRole("button", { name: "Sepia", exact: true }).click();
     await expect(page.locator("html")).toHaveClass(/sepia/);
 
-    await page.getByRole("radio", { name: "हिन्दी", exact: true }).click();
+    await page.getByRole("button", { name: "हिन्दी", exact: true }).click();
     const slider = page.getByRole("slider", { name: "Reading font size" });
     await slider.focus();
     await slider.press("End");

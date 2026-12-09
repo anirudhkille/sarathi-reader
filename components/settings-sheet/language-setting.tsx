@@ -16,9 +16,8 @@ export function LanguageSetting({
         Translation language
       </h3>
       <ToggleGroup
-        type="single"
-        value={value}
-        onValueChange={(next) => next && onChange(next as LanguageCode)}
+        value={[value]}
+        onValueChange={(next) => next[0] && onChange(next[0] as LanguageCode)}
         variant="outline"
         className="grid w-full grid-cols-2"
         aria-label="Translation language"
