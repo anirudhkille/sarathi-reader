@@ -17,19 +17,14 @@ export function SiteHeaderClient({ scriptures }: { scriptures: NavScripture[] })
   const pathname = usePathname();
 
   return (
-    <header className="border-border/70 bg-background/95 sticky top-0 z-40 border-b">
+    <header className="border-border bg-background sticky top-0 z-40 border-b">
       <div className="mx-auto flex h-[var(--header-height)] max-w-6xl items-center gap-2 px-4 sm:px-6">
         <Link
           href="/"
-          className="group focus-visible:ring-ring flex shrink-0 items-center gap-2 rounded-lg py-1 pr-1 focus-visible:ring-2 focus-visible:outline-none"
+          className="group focus-visible:ring-ring flex shrink-0 items-center gap-2 rounded-md py-1 pr-1 focus-visible:ring-2 focus-visible:outline-none"
         >
-          <BrandMark className="text-accent size-7 transition-transform duration-500 group-hover:-rotate-6" />
-          <span className="flex flex-col leading-none">
-            <span className="font-serif text-lg font-semibold tracking-tight">Sarathi</span>
-            <span className="text-muted-foreground mt-1 hidden text-[9px] font-medium tracking-[0.2em] uppercase sm:block">
-              Sacred reading
-            </span>
-          </span>
+          <BrandMark className="text-accent size-7" />
+          <span className="font-serif text-lg font-semibold tracking-tight">Sarathi</span>
         </Link>
 
         <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main navigation">
@@ -46,7 +41,7 @@ export function SiteHeaderClient({ scriptures }: { scriptures: NavScripture[] })
         </nav>
 
         <div className="ml-auto flex items-center gap-0.5">
-          <SearchCommand className="text-foreground hover:bg-muted sm:border-border/80 sm:bg-card/60 sm:text-muted-foreground w-9 border-transparent bg-transparent px-0 sm:w-auto sm:px-3" />
+          <SearchCommand className="text-foreground hover:bg-muted sm:border-border sm:bg-card sm:text-muted-foreground w-9 border-transparent bg-transparent px-0 sm:w-auto sm:border sm:px-3" />
           <Button variant="ghost" size="icon" asChild>
             <Link href="/bookmarks" aria-label="Bookmarks" title="Bookmarks">
               <BookMarked className="size-[18px]" strokeWidth={1.75} />

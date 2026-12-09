@@ -14,8 +14,8 @@ export function BookmarksList({
 }) {
   if (bookmarks.length === 0) {
     return (
-      <div className="text-muted-foreground rounded-xl border border-dashed px-6 py-12 text-center text-sm">
-        No bookmarks match this filter.
+      <div className="text-muted-foreground border-t py-8 text-sm">
+        No bookmarks match this search.
       </div>
     );
   }

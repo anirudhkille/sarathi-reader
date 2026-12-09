@@ -19,10 +19,7 @@ export function BookmarkCard({
   const language = getScripture(bookmark.scripture)?.language ?? "sa";
 
   return (
-    <article
-      data-scripture={bookmark.scripture}
-      className="bg-card rounded-xl border p-5 shadow-sm"
-    >
+    <article data-scripture={bookmark.scripture} className="bg-card rounded-xl border p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="verse-label text-[var(--scripture-ink)]">{bookmark.reference}</p>
@@ -80,11 +77,9 @@ export function BookmarkCard({
         <button
           type="button"
           onClick={onNote}
-          className="border-accent bg-secondary/40 hover:bg-secondary/60 text-foreground/75 mt-4 block w-full rounded-lg border-l-2 px-3.5 py-2.5 text-left text-xs leading-relaxed"
+          className="border-accent bg-secondary hover:bg-secondary/80 text-foreground/75 mt-4 block w-full rounded-xl border-l-2 px-4 py-3 text-left text-xs leading-relaxed"
         >
-          <span className="text-muted-foreground mb-1 block text-[9px] font-semibold tracking-[0.12em] uppercase">
-            Your note
-          </span>
+          <span className="text-muted-foreground mb-1 block text-[10px] font-medium">Note</span>
           {bookmark.note}
         </button>
       ) : null}

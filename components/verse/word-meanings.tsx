@@ -13,15 +13,15 @@ export function WordMeanings({ value }: { value?: string }) {
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="mt-8">
-      <div className="bg-secondary/30 rounded-xl border">
+      <div className="border-y py-4">
         <CollapsibleTrigger asChild>
           <button
             type="button"
-            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+            className="flex w-full items-center justify-between gap-3 text-left"
             aria-expanded={open}
           >
-            <span className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase">
-              <Languages className="size-3.5" />
+            <span className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
+              <Languages className="size-4" />
               Word meanings
             </span>
             <ChevronDown
@@ -32,24 +32,26 @@ export function WordMeanings({ value }: { value?: string }) {
             />
           </button>
         </CollapsibleTrigger>
-        <CollapsibleContent className="border-t px-4 py-4">
-          <div className="flex flex-wrap gap-2">
+        <CollapsibleContent>
+          <dl className="divide-border mt-4 divide-y">
             {meanings.map((meaning, index) => (
-              <span
+              <div
                 key={`${meaning.meaning}-${index}`}
-                className="bg-card text-muted-foreground rounded-lg px-2.5 py-1.5 text-xs"
+                className="grid gap-1 py-3 text-sm sm:grid-cols-[minmax(0,12rem)_1fr] sm:gap-4"
               >
                 {meaning.word ? (
-                  <>
-                    <span className="font-sanskrit text-foreground">{meaning.word}</span> —{" "}
-                    {meaning.meaning}
-                  </>
-                ) : (
-                  meaning.meaning
-                )}
-              </span>
+                  <dt className="font-sanskrit text-foreground">{meaning.word}</dt>
+                ) : null}
+                <dd
+                  className={
+                    meaning.word ? "text-muted-foreground" : "text-foreground sm:col-span-2"
+                  }
+                >
+                  {meaning.meaning}
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </CollapsibleContent>
       </div>
     </Collapsible>

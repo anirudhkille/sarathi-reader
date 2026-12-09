@@ -28,9 +28,7 @@ export function ContentsList({
       </div>
 
       <nav aria-label={`${sectionLabel} list`}>
-        <p className="text-muted-foreground mb-2 text-[10px] font-semibold tracking-[0.13em] uppercase">
-          {sectionLabel}s
-        </p>
+        <p className="text-muted-foreground mb-2 text-[11px] font-medium">{sectionLabel}s</p>
         <ol className="space-y-0.5">
           {chapters.map((chapter) => {
             const active = String(chapter.number) === activeChapter;
@@ -47,9 +45,7 @@ export function ContentsList({
                       : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
-                  <span className="w-4 shrink-0 font-mono text-[10px] tabular-nums">
-                    {chapter.number}
-                  </span>
+                  <span className="w-4 shrink-0 text-[10px] tabular-nums">{chapter.number}</span>
                   <span className="truncate">{chapter.transliterated || chapter.englishName}</span>
                 </Link>
               </li>
@@ -59,9 +55,7 @@ export function ContentsList({
       </nav>
 
       <nav aria-label="Verse list">
-        <p className="text-muted-foreground mb-2 text-[10px] font-semibold tracking-[0.13em] uppercase">
-          Verses
-        </p>
+        <p className="text-muted-foreground mb-2 text-[11px] font-medium">Verses</p>
         <div className="grid grid-cols-5 gap-1">
           {verses.map((verse) => {
             const active = String(verse.verse) === activeVerse;
@@ -73,7 +67,7 @@ export function ContentsList({
                 aria-current={active ? "page" : undefined}
                 aria-label={`Verse ${verse.verse}`}
                 className={cn(
-                  "flex h-8 items-center justify-center rounded-md font-mono text-[11px] tabular-nums transition-colors",
+                  "flex h-8 items-center justify-center rounded-md text-[11px] tabular-nums transition-colors",
                   active
                     ? "bg-[var(--scripture-soft)] font-semibold text-[var(--scripture-ink)]"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",

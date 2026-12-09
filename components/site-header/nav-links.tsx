@@ -23,7 +23,7 @@ export function NavLinks({
   compact?: boolean;
 }) {
   return (
-    <div className={cn("space-y-6", compact && "space-y-5")}>
+    <div className={cn("space-y-6", compact && "space-y-4")}>
       {scriptures.map((scripture) => (
         <section key={scripture.slug} data-scripture={scripture.slug}>
           <div className="mb-2 flex items-baseline justify-between gap-3">
@@ -60,7 +60,7 @@ export function NavLinks({
                   className="text-muted-foreground hover:bg-muted hover:text-foreground flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs transition-colors"
                   title={section.name}
                 >
-                  <span className="text-muted-foreground font-mono text-[10px] tabular-nums">
+                  <span className="text-muted-foreground text-[10px] tabular-nums">
                     {section.number}
                   </span>
                   <span className="truncate">{section.name}</span>

@@ -22,32 +22,34 @@ export function ChapterCard({
       data-slug={slug}
       data-chapter={chapter.number}
       data-total={chapter.verseCount}
-      className="content-auto group bg-card relative flex flex-col rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
+      className="content-auto group bg-card relative flex flex-col rounded-xl border p-6 transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
     >
       <div className="flex items-start justify-between gap-4">
         <span
-          className="flex size-12 shrink-0 items-center justify-center rounded-full font-serif text-lg font-semibold tabular-nums"
-          style={{ backgroundColor: "var(--scripture-soft)", color: "var(--scripture-ink)" }}
+          className="font-serif text-3xl font-semibold tabular-nums"
+          style={{ color: "var(--scripture-ink)" }}
           aria-hidden="true"
         >
           {String(chapter.number).padStart(2, "0")}
         </span>
-        <span
-          data-chapter-arrow
-          className="text-muted-foreground/40 size-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--scripture-ink)]"
-        >
-          <ArrowUpRight className="size-4" />
-        </span>
-        <span
-          data-chapter-complete
-          hidden
-          className="bg-primary/10 text-primary-ink flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
-        >
-          <Check className="size-3" /> Read
-        </span>
+        <div className="flex items-center gap-3">
+          <span
+            data-chapter-complete
+            hidden
+            className="text-primary-ink flex items-center gap-1 text-[10px] font-medium"
+          >
+            <Check className="size-3" /> Read
+          </span>
+          <span
+            data-chapter-arrow
+            className="text-muted-foreground/40 size-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--scripture-ink)]"
+          >
+            <ArrowUpRight className="size-4" />
+          </span>
+        </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4">
         <div className="flex items-baseline justify-between gap-3">
           <p className="verse-label text-muted-foreground">
             {sectionLabel} {chapter.number}
@@ -67,7 +69,7 @@ export function ChapterCard({
             {chapter.verseCount} {chapter.verseCount === 1 ? "verse" : "verses"}
           </span>
           <span data-chapter-status className="tabular-nums">
-            {chapter.verseCount} verses
+            0% read
           </span>
         </div>
         <progress

@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { CornerDownLeft, Loader2, Search, X } from "lucide-react";
+import { Loader2, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -19,8 +19,8 @@ export function SearchForm({
         <Input
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Try “duty”, “कर्म”, “self”, or 2.47"
-          className="border-border bg-card h-14 rounded-xl pr-24 pl-12 font-serif text-base shadow-sm"
+          placeholder="Search a word or 2.47"
+          className="border-border bg-card h-12 rounded-xl pr-32 pl-12 font-serif text-base"
           aria-label="Search verses"
           autoComplete="off"
           spellCheck={false}
@@ -38,8 +38,8 @@ export function SearchForm({
             </Button>
           ) : null}
           <Button type="submit" size="sm" className="gap-1.5">
-            Go
-            <CornerDownLeft className="size-3.5" />
+            <Search className="size-3.5" />
+            Search
           </Button>
         </div>
       </form>
@@ -49,7 +49,7 @@ export function SearchForm({
 
 export function SearchLoading() {
   return (
-    <div className="text-muted-foreground mt-10 flex items-center justify-center gap-2 py-12 text-xs">
+    <div className="text-muted-foreground mt-8 flex items-center gap-2 py-8 text-xs">
       <Loader2 className="size-4 animate-spin" />
       Preparing 2,116 verses…
     </div>

@@ -4,15 +4,15 @@ import { BrandMark } from "@/components/brand-mark";
 export function SiteFooter() {
   return (
     <footer className="border-border/70 mt-20 border-t">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Link href="/" className="flex items-center gap-2 text-sm font-semibold">
             <BrandMark className="text-accent size-5" />
             Sarathi
           </Link>
           <p className="text-muted-foreground mt-2 max-w-sm text-xs leading-relaxed">
-            A quiet place to read sacred texts. No accounts, no tracking, no noise — your place and
-            preferences stay on your device.
+            A reader for Sanskrit and Awadhi texts. Bookmarks and reading progress stay on this
+            device.
           </p>
         </div>
         <div className="text-muted-foreground flex flex-wrap gap-x-5 gap-y-2 text-xs">

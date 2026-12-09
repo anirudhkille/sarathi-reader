@@ -104,9 +104,9 @@ export function VerseReader({
 
       <VersePagination previous={previous} next={next} />
 
-      <p className="text-muted-foreground mt-6 text-center text-[10px]">
-        <span className="hidden sm:inline">Use ← → to move between verses · </span>
-        Swipe left or right on a touch screen
+      <p className="text-muted-foreground mt-6 text-[11px]">
+        <span className="hidden sm:inline">Use ← → to move between verses. </span>
+        Swipe left or right on a touch screen.
       </p>
     </article>
   );

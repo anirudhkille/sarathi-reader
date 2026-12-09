@@ -14,7 +14,7 @@ export function ContentSettings({
       <h3 id="settings-content" className="sr-only">
         Content
       </h3>
-      <SettingRow title="Show Sanskrit" description="Devotional text in its original script">
+      <SettingRow title="Show Sanskrit" description="Original text in its source script">
         <Switch
           checked={settings.showSanskrit}
           onCheckedChange={(checked) => onChange({ showSanskrit: checked })}

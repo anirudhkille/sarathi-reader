@@ -6,9 +6,9 @@ test.describe("home and library", () => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { name: "Bhagavad Gita", level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Start reading/i })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: /Read chapter 1/i })).toHaveAttribute(
       "href",
-      "/bhagavad-gita/1/1",
+      "/bhagavad-gita/1",
     );
     await expect(page.getByRole("heading", { name: "Today’s verse" })).toBeVisible();
     await expect(page.locator("a[data-chapter-card]")).toHaveCount(18);
@@ -24,8 +24,9 @@ test.describe("home and library", () => {
     await expect(page.getByRole("heading", { name: "Sankhya Yoga", level: 1 })).toBeVisible();
     await expect(page.getByText("72 verses", { exact: true })).toBeVisible();
 
-    await page.getByRole("button", { name: /Read summary/ }).click();
-    await expect(page.getByRole("button", { name: /Close/ })).toBeVisible();
+    const summary = page.getByRole("button", { name: "Chapter summary" });
+    await summary.click();
+    await expect(summary).toHaveAttribute("aria-expanded", "true");
 
     await page.locator('a[href="/bhagavad-gita/2/47"]').click();
     await expect(page).toHaveURL(/\/bhagavad-gita\/2\/47$/);

@@ -1,12 +1,9 @@
 export function RecitationEnding() {
   return (
-    <div className="mt-16 flex flex-col items-center gap-3 border-t pt-10 text-center">
-      <p className="font-sanskrit text-accent text-2xl">॥</p>
-      <p className="font-serif text-lg font-semibold">जय श्री राम · Jai Shri Ram</p>
-      <p className="text-muted-foreground max-w-sm text-xs leading-relaxed">
-        You have reached the end of the Hanuman Chalisa. May the reading bring steadiness and
-        courage.
-      </p>
+    <div className="mt-16 border-t pt-10">
+      <p className="font-serif text-lg font-semibold">End of the Hanuman Chalisa.</p>
+      <p className="font-sanskrit text-accent mt-3 text-2xl">जय श्री राम</p>
+      <p className="text-muted-foreground mt-2 text-xs">Jai Shri Ram</p>
     </div>
   );
 }

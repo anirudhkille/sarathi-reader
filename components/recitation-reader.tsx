@@ -78,9 +78,9 @@ export function RecitationReader({
         onRecitationChange={() => setRecitation((value) => !value)}
       />
 
-      <div className="mx-auto max-w-[42.5rem] px-5 py-10 sm:py-14">
+      <div className="mx-auto max-w-[42.5rem] px-6 py-12">
         {settings.language === "hi" && !hasHindi ? (
-          <p className="text-muted-foreground mb-8 rounded-lg border border-dashed px-4 py-3 text-xs">
+          <p className="text-muted-foreground mb-8 rounded-xl border border-dashed px-4 py-4 text-xs">
             हिन्दी अनुवाद इस पाठ के लिए उपलब्ध नहीं है। अंग्रेज़ी अर्थ दिखाया जा रहा है।
           </p>
         ) : null}

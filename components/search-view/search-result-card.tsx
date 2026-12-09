@@ -19,13 +19,11 @@ export function SearchResultCard({
       type="button"
       onClick={onSelect}
       data-scripture={entry.scripture}
-      className="group bg-card block w-full rounded-xl border p-5 text-left shadow-sm transition-colors hover:border-[var(--scripture-accent)]/45"
+      className="group bg-card block w-full rounded-xl border p-6 text-left transition-colors hover:border-[var(--scripture-accent)]/45"
     >
       <div className="flex items-center justify-between gap-3">
         <span className="verse-label text-[var(--scripture-ink)]">{entry.reference}</span>
-        <span className="text-muted-foreground text-[10px] tracking-wide uppercase">
-          {entry.scriptureTitle}
-        </span>
+        <span className="text-muted-foreground text-[10px]">{entry.scriptureTitle}</span>
       </div>
       <p
         lang={language}
@@ -50,15 +48,15 @@ export function SearchResultCard({
 export function DirectMatchCard({ entry, onSelect }: { entry: SearchEntry; onSelect: () => void }) {
   return (
     <div className="mt-8">
-      <p className="verse-label text-muted-foreground mb-2">Jump straight there</p>
+      <p className="text-muted-foreground mb-2 text-xs">Exact reference</p>
       <button
         type="button"
         onClick={onSelect}
         data-scripture={entry.scripture}
-        className="group bg-card flex w-full items-center gap-4 rounded-xl border p-4 text-left shadow-sm transition-colors hover:border-[var(--scripture-accent)]/45"
+        className="group bg-card flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-colors hover:border-[var(--scripture-accent)]/45"
       >
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[var(--scripture-soft)] font-serif text-sm font-semibold text-[var(--scripture-ink)]">
-          {entry.path[0]}.{entry.path[1]}
+        <span className="text-sm font-medium text-[var(--scripture-ink)] tabular-nums">
+          {entry.path.join(".")}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium">{entry.reference}</span>

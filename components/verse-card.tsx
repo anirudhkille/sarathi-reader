@@ -42,7 +42,7 @@ export function VerseCard({
       href={href}
       prefetch={false}
       data-scripture={slug}
-      className="content-auto group bg-card block rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)] sm:p-6"
+      className="content-auto group bg-card block rounded-xl border p-6 transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
     >
       <VerseCardHeader
         label={labelText}
@@ -55,8 +55,8 @@ export function VerseCard({
           lang={language}
           className={
             dense
-              ? "font-sanskrit text-sanskrit mt-3 line-clamp-3 text-lg leading-[1.9] whitespace-pre-line"
-              : "font-sanskrit text-sanskrit mt-3 line-clamp-2 text-xl leading-[1.85] whitespace-pre-line sm:text-[1.35rem]"
+              ? "font-sanskrit text-sanskrit mt-3 line-clamp-4 text-lg leading-[1.9] whitespace-pre-line"
+              : "font-sanskrit text-sanskrit mt-3 line-clamp-3 text-xl leading-[1.85] whitespace-pre-line sm:text-[1.35rem]"
           }
         >
           {verse.sanskrit}
@@ -83,11 +83,7 @@ function VerseCardHeader({
   return (
     <div className="flex items-center gap-2">
       <span className="verse-label text-[var(--scripture-ink)]">{label}</span>
-      {type ? (
-        <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[9px] font-medium tracking-wide uppercase">
-          {type}
-        </span>
-      ) : null}
+      {type ? <span className="text-muted-foreground text-[10px]">{type}</span> : null}
       {isRead ? (
         <span className="text-primary-ink ml-auto flex items-center gap-1 text-[10px] font-medium">
           <Check className="size-3" /> Read
@@ -118,7 +114,7 @@ function VerseCardTranslation({
       ) : (
         <p className="text-muted-foreground mt-4 flex items-center gap-1.5 text-xs">
           <Languages className="size-3.5" />
-          Original text only — translation not available yet.
+          Original text only. Translation unavailable.
         </p>
       )}
     </>

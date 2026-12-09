@@ -38,12 +38,9 @@ export function SearchCommand({ className }: { className?: string }) {
     <>
       <Button
         type="button"
-        variant="outline"
+        variant="ghost"
         onClick={() => setOpen(true)}
-        className={cn(
-          "border-border/80 bg-card/60 text-muted-foreground h-9 justify-start gap-2 px-3",
-          className,
-        )}
+        className={cn("h-9 justify-start gap-2 px-3", className)}
         aria-label="Search all scriptures. Search ⌘ K"
       >
         <Search className="size-4" strokeWidth={1.75} />

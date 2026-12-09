@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ChevronDown, LibraryBig } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { NavLinks, type NavScripture } from "@/components/site-header/nav-links";
 
 export function ChaptersMenu({ scriptures }: { scriptures: NavScripture[] }) {
@@ -17,10 +17,8 @@ export function ChaptersMenu({ scriptures }: { scriptures: NavScripture[] }) {
         Chapters
         <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" />
       </summary>
-      <div className="bg-popover text-popover-foreground absolute top-full left-0 z-50 mt-2 max-h-[min(72vh,40rem)] w-80 overflow-y-auto rounded-lg border p-2 shadow-md">
-        <p className="text-muted-foreground flex items-center gap-2 px-2 py-1.5 text-xs font-medium tracking-wide uppercase">
-          <LibraryBig className="size-3.5" /> Library
-        </p>
+      <div className="bg-popover text-popover-foreground absolute top-full left-0 z-50 mt-2 max-h-[min(72vh,40rem)] w-80 overflow-y-auto rounded-xl border p-2 shadow-md">
+        <p className="text-muted-foreground px-2 py-1.5 text-xs font-medium">Library</p>
         <div className="p-1">
           <NavLinks scriptures={scriptures} onNavigate={close} compact />
         </div>

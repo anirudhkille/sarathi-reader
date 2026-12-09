@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { VerseNavigation } from "@/lib/types";
 
 const cardClass =
-  "group bg-card hover:border-primary/40 flex min-w-0 items-center gap-3 rounded-xl border p-4 shadow-sm transition-colors";
+  "group bg-card hover:border-primary/40 flex min-w-0 items-center gap-3 rounded-xl border p-4 transition-colors";
 
 export function VersePagination({
   previous,
@@ -60,9 +60,7 @@ function DirectionLabel({
 }) {
   return (
     <span className={`min-w-0 ${align === "right" ? "text-right" : "text-left"}`}>
-      <span className="text-muted-foreground block text-[10px] tracking-[0.12em] uppercase">
-        {direction}
-      </span>
+      <span className="text-muted-foreground block text-[11px]">{direction}</span>
       <span className="mt-1 block truncate text-sm font-medium">{label}</span>
       <span className="text-muted-foreground block truncate text-[11px]">{sublabel}</span>
     </span>

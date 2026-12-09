@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export function SearchFilters({
@@ -11,19 +10,28 @@ export function SearchFilters({
   scriptures: { slug: string; title: string }[];
 }) {
   return (
-    <div className="no-scrollbar mt-4 flex items-start gap-3 overflow-x-auto pb-1">
+    <div className="mt-6">
       <ToggleGroup
         type="single"
         value={filter}
         onValueChange={(value) => value && onFilterChange(value)}
         size="sm"
-        className="w-max"
+        className="flex w-full flex-wrap justify-start gap-x-5 gap-y-2"
         aria-label="Filter by scripture"
       >
-        <ToggleGroupItem value="all">All texts</ToggleGroupItem>
+        <ToggleGroupItem
+          value="all"
+          className="text-muted-foreground hover:text-foreground data-[state=on]:text-foreground data-[state=on]:decoration-primary h-auto rounded-none px-0 text-sm underline-offset-8 hover:bg-transparent hover:underline data-[state=on]:bg-transparent data-[state=on]:underline data-[state=on]:decoration-2"
+        >
+          All texts
+        </ToggleGroupItem>
         {scriptures.map((scripture) => (
-          <ToggleGroupItem key={scripture.slug} value={scripture.slug}>
-            {scripture.title.replace(" Gita", "")}
+          <ToggleGroupItem
+            key={scripture.slug}
+            value={scripture.slug}
+            className="text-muted-foreground hover:text-foreground data-[state=on]:text-foreground data-[state=on]:decoration-primary h-auto rounded-none px-0 text-sm underline-offset-8 hover:bg-transparent hover:underline data-[state=on]:bg-transparent data-[state=on]:underline data-[state=on]:decoration-2"
+          >
+            {scripture.title}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
@@ -33,19 +41,18 @@ export function SearchFilters({
 
 export function SearchSuggestions({ onPick }: { onPick: (value: string) => void }) {
   return (
-    <div className="bg-card/50 mt-12 rounded-2xl border px-6 py-10 text-center">
-      <Sparkles className="text-accent mx-auto size-5" />
-      <p className="mt-3 font-serif text-lg font-semibold">Begin with a word or a feeling</p>
-      <p className="text-muted-foreground mx-auto mt-1.5 max-w-sm text-xs leading-relaxed">
-        The search reaches across original text, pronunciation and both translation languages.
+    <div className="mt-12 border-t pt-6">
+      <p className="text-sm font-medium">Examples</p>
+      <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+        Search the original text, transliteration and both translation languages.
       </p>
-      <div className="mt-5 flex flex-wrap justify-center gap-2">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
         {["duty", "कर्म", "self", "Rama", "fear", "2.47"].map((term) => (
           <button
             key={term}
             type="button"
             onClick={() => onPick(term)}
-            className="bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground rounded-full border px-3 py-1.5 text-xs transition-colors"
+            className="text-muted-foreground decoration-border hover:text-foreground hover:decoration-primary text-sm underline underline-offset-4 transition-colors"
           >
             {term}
           </button>

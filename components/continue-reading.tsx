@@ -18,7 +18,7 @@ export function ContinueReading() {
       asChild
       variant="outline"
       size="lg"
-      className="group bg-card/70 h-11 max-w-full gap-2.5 px-5"
+      className="group bg-card h-11 max-w-full gap-2.5 px-6"
     >
       <Link href={verseHref(last.scripture, last.path, singlePage)}>
         <BookOpen className="text-primary-ink size-4" strokeWidth={1.75} />

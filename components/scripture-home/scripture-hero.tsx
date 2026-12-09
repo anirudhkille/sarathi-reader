@@ -14,8 +14,8 @@ export function ScriptureHero({
   const isAwadhi = entry.language === "awa";
 
   return (
-    <section className="scripture-glow border-border/60 border-b">
-      <div className="mx-auto max-w-6xl px-6 pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <section className="border-border/60 border-b">
+      <div className="mx-auto max-w-6xl px-6 pt-8 pb-16 sm:pt-12">
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
             <li>
@@ -41,21 +41,21 @@ export function ScriptureHero({
             <p className="font-sanskrit text-sanskrit mt-2 text-2xl sm:text-3xl">
               {entry.nativeTitle}
             </p>
-            <p className="text-muted-foreground mt-5 max-w-2xl font-serif text-base leading-relaxed sm:text-lg">
+            <p className="text-muted-foreground mt-4 max-w-2xl font-serif text-base leading-relaxed sm:text-lg">
               {entry.longDescription}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {firstVerse ? (
-                <Button asChild size="lg" className="h-11 gap-2 px-5">
+                <Button asChild size="lg" className="h-11 px-6">
                   <Link href={verseHref(entry.slug, firstVerse.path)}>
                     <BookOpen className="size-4" />
-                    Start reading
+                    Read verse {firstVerse.path.join(".")}
                   </Link>
                 </Button>
               ) : null}
               {!entry.singlePage ? (
-                <Button asChild variant="outline" size="lg" className="h-11 gap-2 px-5">
+                <Button asChild variant="outline" size="lg" className="h-11 gap-2 px-6">
                   <Link href={`#${entry.structure.sectionPlural.toLowerCase()}`}>
                     Browse {entry.structure.sectionPlural.toLowerCase()}
                     <ArrowRight className="size-4" />
@@ -65,11 +65,11 @@ export function ScriptureHero({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+          <dl className="grid grid-cols-3 gap-6 border-t pt-6 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
             <Stat value={entry.totalVerses.toLocaleString("en-IN")} label="Verses" />
             <Stat value={String(entry.sectionCount)} label={entry.structure.sectionPlural} />
             <Stat value={entry.author} label={isAwadhi ? "Awadhi" : "Sanskrit"} small />
-          </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -78,13 +78,13 @@ export function ScriptureHero({
 
 function Stat({ value, label, small = false }: { value: string; label: string; small?: boolean }) {
   return (
-    <div className="bg-card/70 rounded-xl border p-3.5">
-      <p
+    <div className="flex flex-col-reverse gap-1">
+      <dt className="text-muted-foreground text-xs">{label}</dt>
+      <dd
         className={small ? "truncate text-sm font-semibold" : "text-xl font-semibold tabular-nums"}
       >
         {value}
-      </p>
-      <p className="text-muted-foreground mt-0.5 text-[10px] tracking-wide uppercase">{label}</p>
+      </dd>
     </div>
   );
 }

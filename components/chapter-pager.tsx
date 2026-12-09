@@ -18,7 +18,7 @@ export function ChapterPager({
   return (
     <nav
       aria-label={`${sectionLabel} navigation`}
-      className="bg-background/90 sticky bottom-3 z-30 mt-10 flex items-stretch gap-2 rounded-xl border p-2 shadow-sm backdrop-blur-lg"
+      className="bg-background sticky bottom-3 z-30 mt-12 flex items-stretch gap-2 rounded-xl border p-2"
     >
       {previous ? (
         <Link
@@ -27,11 +27,9 @@ export function ChapterPager({
         >
           <ArrowLeft className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
           <span className="min-w-0">
-            <span className="text-muted-foreground block text-[10px] tracking-wide uppercase">
-              Previous
-            </span>
+            <span className="text-muted-foreground block text-[11px]">Previous</span>
             <span className="block truncate text-xs font-medium">
-              {sectionLabel} {previous.number} · {previous.englishName}
+              {sectionLabel} {previous.number}, {previous.englishName}
             </span>
           </span>
         </Link>
@@ -46,11 +44,9 @@ export function ChapterPager({
           )}
         >
           <span className="min-w-0">
-            <span className="text-muted-foreground block text-[10px] tracking-wide uppercase">
-              Next
-            </span>
+            <span className="text-muted-foreground block text-[11px]">Next</span>
             <span className="block truncate text-xs font-medium">
-              {sectionLabel} {next.number} · {next.englishName}
+              {sectionLabel} {next.number}, {next.englishName}
             </span>
           </span>
           <ArrowRight className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />

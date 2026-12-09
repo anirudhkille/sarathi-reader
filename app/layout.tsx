@@ -26,16 +26,18 @@ const devanagari = Noto_Serif_Devanagari({
   display: "swap",
 });
 
+import { paperPalette } from "@/lib/palette";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sarathi — Sacred reading",
+    default: "Sarathi Reader",
     template: "%s · Sarathi",
   },
   description:
-    "Read the Bhagavad Gita, Ashtavakra Gita, Hanuman Chalisa and Ramcharitmanas in a quiet, distraction-free reader. Sanskrit, transliteration, translation and word meanings.",
+    "Read the Bhagavad Gita, Ashtavakra Gita, Hanuman Chalisa and Ramcharitmanas with Sanskrit or Awadhi text, transliteration, translations and word meanings.",
   applicationName: "Sarathi",
   authors: [{ name: "Sarathi" }],
   keywords: [
@@ -44,20 +46,22 @@ export const metadata: Metadata = {
     "Hanuman Chalisa",
     "Ramcharitmanas",
     "Sanskrit",
-    "sacred texts",
+    "scripture reader",
     "reading",
   ],
   openGraph: {
     type: "website",
     siteName: "Sarathi",
-    title: "Sarathi — Sacred reading",
-    description: "A quiet, beautiful reader for the Bhagavad Gita and other sacred texts.",
+    title: "Sarathi Reader",
+    description:
+      "Read four Sanskrit and Awadhi texts with transliteration, translations and word meanings.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sarathi — Sacred reading",
-    description: "A quiet, beautiful reader for the Bhagavad Gita and other sacred texts.",
+    title: "Sarathi Reader",
+    description:
+      "Read four Sanskrit and Awadhi texts with transliteration, translations and word meanings.",
   },
   icons: {
     icon: "/icon.svg",
@@ -70,8 +74,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FCFAF5" },
-    { media: "(prefers-color-scheme: dark)", color: "#14151F" },
+    { media: "(prefers-color-scheme: light)", color: paperPalette.background },
+    { media: "(prefers-color-scheme: dark)", color: paperPalette.backgroundDark },
   ],
   colorScheme: "light dark",
 };
@@ -87,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-svh flex-col">
         <a
           href="#main-content"
-          className="bg-primary text-primary-foreground fixed top-3 left-3 z-[100] -translate-y-20 rounded-lg px-4 py-2 text-sm font-medium shadow-lg transition-transform focus:translate-y-0"
+          className="bg-primary text-primary-foreground fixed top-3 left-3 z-[100] -translate-y-20 rounded-md px-4 py-2 text-sm font-medium shadow-lg transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

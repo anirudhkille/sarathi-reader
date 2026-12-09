@@ -1,13 +1,9 @@
-import { Sparkles } from "lucide-react";
-
 export function SearchPrompt() {
   return (
-    <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-      <Sparkles className="text-accent size-5" strokeWidth={1.75} />
-      <p className="text-sm font-medium">Search across four scriptures</p>
-      <p className="text-muted-foreground max-w-sm text-xs leading-relaxed">
-        Try “duty”, “कर्म”, “Ashtakavakra”, or jump directly with a reference like{" "}
-        <span className="font-mono">2.47</span>.
+    <div className="px-4 py-8">
+      <p className="text-sm font-medium">Search all four texts.</p>
+      <p className="text-muted-foreground mt-1 max-w-sm text-xs leading-relaxed">
+        Try “duty”, “कर्म”, “Ashtavakra”, or type a reference like 2.47.
       </p>
     </div>
   );

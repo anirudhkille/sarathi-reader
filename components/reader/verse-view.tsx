@@ -28,7 +28,7 @@ export function VerseView({
   return (
     <div data-scripture={entry.slug}>
       <ReadingProgress />
-      <div className="mx-auto max-w-6xl px-5 pt-6 pb-16 sm:px-6 sm:pt-9">
+      <div className="mx-auto max-w-6xl px-6 pt-6 pb-16 sm:pt-8">
         <Breadcrumbs
           items={[
             { label: "Library", href: "/" },
@@ -90,7 +90,7 @@ function VerseSectionHeader({
         className="group text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs transition-colors"
       >
         <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
-        {entry.structure.section} {chapter.number} · {chapter.englishName}
+        {entry.structure.section} {chapter.number}, {chapter.englishName}
       </Link>
       <span className="text-muted-foreground text-[11px]">
         {verse.verse} of {chapter.verseCount}

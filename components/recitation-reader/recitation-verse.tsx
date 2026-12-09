@@ -85,12 +85,7 @@ export function RecitationVerse({
       </div>
 
       {translation ? (
-        <p
-          className={cn(
-            "reading-text text-foreground/85 text-center",
-            recitation && "text-[1.1rem]",
-          )}
-        >
+        <p className={cn("reading-text text-foreground", recitation && "text-[1.1rem]")}>
           {translation}
         </p>
       ) : null}

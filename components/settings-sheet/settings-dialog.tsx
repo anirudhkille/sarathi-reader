@@ -33,14 +33,12 @@ export function SettingsDialog({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-md">
-        <SheetHeader className="border-b px-5 py-5 text-left">
+        <SheetHeader className="border-b px-6 py-6 text-left">
           <SheetTitle className="font-serif text-xl">Reading settings</SheetTitle>
-          <p className="text-muted-foreground text-sm">
-            Make the page comfortable for your eyes and attention.
-          </p>
+          <p className="text-muted-foreground text-sm">Theme, text size and language.</p>
         </SheetHeader>
 
-        <div className="space-y-7 px-5 py-6">
+        <div className="space-y-7 px-6 py-6">
           <ThemeSetting value={activeTheme} onChange={setTheme} />
           <FontSizeSetting
             value={settings.fontSize}

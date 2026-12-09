@@ -20,6 +20,8 @@
   --accent: oklch(0.78 0.12 85);
   --accent-foreground: oklch(0.25 0.02 50);
   --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.99 0.01 85);
+  --overlay: oklch(0.12 0.02 50 / 0.58);
   --border: oklch(0.9 0.02 80);
   --input: oklch(0.9 0.02 80);
   --ring: oklch(0.65 0.17 50);
@@ -46,6 +48,8 @@
   --accent: oklch(0.8 0.12 85);
   --accent-foreground: oklch(0.17 0.02 270);
   --destructive: oklch(0.65 0.19 27);
+  --destructive-foreground: oklch(0.99 0.01 85);
+  --overlay: oklch(0.08 0.02 270 / 0.72);
   --border: oklch(0.3 0.03 270);
   --input: oklch(0.3 0.03 270);
   --ring: oklch(0.74 0.15 60);
@@ -69,6 +73,8 @@
   --accent: oklch(0.72 0.12 75);
   --accent-foreground: oklch(0.3 0.04 55);
   --destructive: oklch(0.55 0.18 27);
+  --destructive-foreground: oklch(0.98 0.01 80);
+  --overlay: oklch(0.18 0.03 55 / 0.45);
   --border: oklch(0.85 0.04 75);
   --input: oklch(0.85 0.04 75);
   --ring: oklch(0.55 0.14 45);
@@ -92,6 +98,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-overlay: var(--overlay);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -193,34 +201,8 @@
     gap: 0.5rem;
     color: var(--muted-foreground);
     font-family: var(--font-inter), sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .hero-glow {
-    background-image: radial-gradient(
-      ellipse 70% 55% at 50% -5%,
-      color-mix(in oklab, var(--primary) 9%, transparent),
-      transparent 72%
-    );
-  }
-
-  .scripture-glow {
-    background-image: radial-gradient(
-      ellipse 80% 65% at 20% -10%,
-      color-mix(in oklab, var(--scripture-accent) 10%, transparent),
-      transparent 70%
-    );
-  }
-
-  .paper-grain {
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--foreground) 4%, transparent) 0.5px,
-      transparent 0.5px
-    );
-    background-size: 5px 5px;
   }
 
   .gold-divider {
@@ -236,19 +218,11 @@
     content: "";
     height: 1px;
     width: min(5rem, 12vw);
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in oklab, var(--accent) 60%, transparent)
-    );
+    background: color-mix(in oklab, var(--accent) 55%, transparent);
   }
 
   .gold-divider::after {
-    background: linear-gradient(
-      to left,
-      transparent,
-      color-mix(in oklab, var(--accent) 60%, transparent)
-    );
+    background: color-mix(in oklab, var(--accent) 55%, transparent);
   }
 
   .no-scrollbar {
@@ -315,32 +289,16 @@
 }
 
 .page-enter {
-  animation: page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-in 180ms ease-out both;
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
-}
-
-@keyframes soft-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-soft-pulse {
-  animation: soft-pulse 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

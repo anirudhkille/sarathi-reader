@@ -45,7 +45,7 @@ export function SearchView({ scriptures }: { scriptures: { slug: string; title: 
     !loading && deferredQuery.trim().length >= 2 && results.length === 0 && !directMatch;
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-3xl px-6 py-12">
       <SearchHeader onReference={setQuery} />
       <SearchForm query={query} onQueryChange={setQuery} onSubmit={onSubmit} />
       <SearchFilters filter={filter} onFilterChange={setFilter} scriptures={scriptures} />
@@ -53,7 +53,7 @@ export function SearchView({ scriptures }: { scriptures: { slug: string; title: 
       {deferredQuery.trim().length < 2 ? <SearchSuggestions onPick={setQuery} /> : null}
       {loading ? <SearchLoading /> : null}
       {failed ? (
-        <p className="text-muted-foreground mt-10 text-center text-sm">
+        <p className="text-muted-foreground mt-8 text-sm">
           Search is unavailable right now. Try again in a moment.
         </p>
       ) : null}

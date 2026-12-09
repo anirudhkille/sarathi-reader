@@ -16,7 +16,7 @@ export function FontSizeSetting({
           <BookOpenText className="size-4" strokeWidth={1.75} />
           Reading size
         </h3>
-        <span className="text-muted-foreground font-mono text-xs tabular-nums">{value}px</span>
+        <span className="text-muted-foreground text-xs tabular-nums">{value}px</span>
       </div>
       <Slider
         value={[value]}

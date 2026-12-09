@@ -6,7 +6,7 @@ test.describe("mobile navigation", () => {
 
     await page.goto("/");
     await page.getByRole("button", { name: "Open chapter menu" }).click();
-    const library = page.getByRole("dialog", { name: "Explore the library" });
+    const library = page.getByRole("dialog", { name: "Library" });
     await expect(library).toBeVisible();
     await library.getByRole("link", { name: "Hanuman Chalisa", exact: true }).click();
     await expect(page).toHaveURL(/\/hanuman-chalisa$/);

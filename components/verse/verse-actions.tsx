@@ -22,7 +22,7 @@ export function VerseActions({
 }) {
   return (
     <fieldset
-      className="bg-card mt-9 grid min-w-0 grid-cols-4 gap-1 rounded-xl border p-1.5 shadow-sm"
+      className="bg-card mt-9 grid min-w-0 grid-cols-4 gap-1 rounded-xl border p-1"
       aria-label="Verse actions"
     >
       <legend className="sr-only">Verse actions</legend>

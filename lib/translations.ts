@@ -25,12 +25,12 @@ export const translationConfig: Record<
     en: {
       name: "Shri Purohit Swami",
       language: "en",
-      source: "gita/gita · The Unlicense",
+      source: "gita/gita, The Unlicense",
     },
     hi: {
       name: "Swami Ramsukhdas",
       language: "hi",
-      source: "gita/gita · The Unlicense",
+      source: "gita/gita, The Unlicense",
     },
     fallbackLanguage: "en",
   },

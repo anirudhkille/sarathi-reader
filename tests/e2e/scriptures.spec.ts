@@ -9,7 +9,7 @@ test.describe("multi-scripture readers", () => {
     await page.goto("/ramcharitmanas/1");
     await expect(page.locator('a[href="/ramcharitmanas/1/1"]')).toBeVisible();
     await expect(
-      page.getByText(/original language|translation not available/i).first(),
+      page.getByText(/original text only|translation unavailable/i).first(),
     ).toBeVisible();
   });
 

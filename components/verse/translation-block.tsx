@@ -16,13 +16,13 @@ export function TranslationBlock({
 }) {
   if (!translation.text) {
     return (
-      <div className="bg-card/60 rounded-xl border border-dashed px-5 py-6">
+      <div className="bg-card rounded-xl border border-dashed px-6 py-6">
         <p className="text-foreground font-serif text-sm">
           This text is presented in its original language.
         </p>
-        <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
-          A translation for {reference} is not available in this dataset yet. You can still read the
-          original, bookmark it, and make notes.
+        <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
+          A translation for {reference} is not available in this dataset. You can still read the
+          original, bookmark it, and add a note.
         </p>
       </div>
     );
@@ -33,19 +33,19 @@ export function TranslationBlock({
   return (
     <>
       <p className="whitespace-pre-line">{translation.text}</p>
-      <div className="text-muted-foreground mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[11px]">
+      <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[11px]">
         <Languages className="size-3.5" strokeWidth={1.75} />
         {translation.fallback ? (
-          <span className="text-accent-foreground/80">
-            {requestedLanguage === "hi" ? "हिन्दी" : "English"} translation unavailable — showing{" "}
+          <span className="text-foreground">
+            {requestedLanguage === "hi" ? "Hindi" : "English"} translation unavailable; showing{" "}
             {translation.language === "hi" ? "Hindi" : "English"}.
           </span>
         ) : (
-          <span>Translated by {translator?.name ?? "an anonymous translator"}</span>
+          <span>
+            Translated by {translator?.name ?? "an anonymous translator"}
+            {translator ? `, ${translator.source}` : ""}
+          </span>
         )}
-        {!translation.fallback && translator ? (
-          <span className="text-muted-foreground">· {translator.source}</span>
-        ) : null}
       </div>
     </>
   );

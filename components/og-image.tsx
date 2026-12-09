@@ -1,8 +1,12 @@
-const PAPER = "#FCFAF5";
-const INK = "#2B2420";
-const MUTED = "#7A6B5D";
-const GOLD = "#D9A93F";
-const BORDER = "#E8DFD0";
+import { paperPalette } from "@/lib/palette";
+
+const {
+  background: PAPER,
+  foreground: INK,
+  muted: MUTED,
+  accent: GOLD,
+  border: BORDER,
+} = paperPalette;
 
 export function OgImage({
   label,
@@ -29,13 +33,6 @@ export function OgImage({
         position: "relative",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(circle at 50% 16%, ${accent}24 0%, transparent 56%)`,
-        }}
-      />
       <OgBrand />
       <OgCenter label={label} line={line} subtitle={subtitle} accent={accent} />
       <OgFooter />
@@ -61,16 +58,7 @@ function OgBrand() {
       >
         ॐ
       </div>
-      <div
-        style={{
-          fontSize: 22,
-          letterSpacing: "0.24em",
-          textTransform: "uppercase",
-          color: MUTED,
-        }}
-      >
-        Sarathi
-      </div>
+      <div style={{ fontSize: 26, fontWeight: 600, color: INK }}>Sarathi</div>
     </div>
   );
 }
@@ -99,9 +87,8 @@ function OgCenter({
     >
       <div
         style={{
-          fontSize: 22,
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
+          fontSize: 24,
+          fontWeight: 500,
           color: accent,
         }}
       >
@@ -149,8 +136,8 @@ function OgFooter() {
         paddingTop: 20,
       }}
     >
-      <span>Read slowly. Without noise.</span>
-      <span>sarathi</span>
+      <span>Sanskrit and Awadhi reader</span>
+      <span>Sarathi</span>
     </div>
   );
 }

@@ -43,7 +43,7 @@ export function BookmarksView({ scriptures }: { scriptures: { slug: string; titl
   if (!mounted) return <BookmarksLoading />;
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-3xl px-6 py-12">
       <BookmarksHeader count={bookmarks.length} />
       {bookmarks.length > 0 ? (
         <div className="mt-8 space-y-4">
@@ -77,7 +77,7 @@ export function BookmarksView({ scriptures }: { scriptures: { slug: string; titl
 
 function BookmarksLoading() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
+    <div className="mx-auto max-w-3xl px-6 py-16">
       <div className="bg-muted h-8 w-48 animate-pulse rounded-md" />
       <div className="mt-8 space-y-3">
         {[1, 2, 3].map((item) => (

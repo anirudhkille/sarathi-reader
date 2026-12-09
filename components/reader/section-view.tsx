@@ -19,7 +19,7 @@ export function SectionView({
   return (
     <div data-scripture={entry.slug}>
       <ReadingProgress />
-      <div className="mx-auto max-w-[42.5rem] px-5 pt-6 pb-16 sm:px-6 sm:pt-9">
+      <div className="mx-auto max-w-[42.5rem] px-6 pt-6 pb-16 sm:pt-8">
         <Breadcrumbs
           items={[
             { label: "Library", href: "/" },

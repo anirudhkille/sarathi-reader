@@ -24,7 +24,7 @@ export function VerseList({
 
   if (verses.length === 0) {
     return (
-      <div className="text-muted-foreground rounded-xl border border-dashed px-6 py-12 text-center text-sm">
+      <div className="text-muted-foreground border-t py-8 text-sm">
         Verses are being prepared for this section.
       </div>
     );

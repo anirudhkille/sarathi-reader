@@ -26,7 +26,7 @@ export function ContentsSheetDialog({
           if ((event.target as Element).closest("a")) onNavigate();
         }}
       >
-        <SheetHeader className="flex flex-row items-center justify-between border-b px-5 py-4 text-left">
+        <SheetHeader className="flex flex-row items-center justify-between border-b px-6 py-4 text-left">
           <SheetTitle className="font-serif text-lg">Navigate</SheetTitle>
           <button
             type="button"
@@ -37,7 +37,7 @@ export function ContentsSheetDialog({
             <X className="size-4" />
           </button>
         </SheetHeader>
-        <div className="p-5" data-scripture={scripture}>
+        <div className="p-6" data-scripture={scripture}>
           {children}
         </div>
       </SheetContent>

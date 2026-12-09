@@ -17,8 +17,6 @@ test.describe("bookmarks", () => {
     await page.reload();
     await expect(page.locator("article").getByText("Act without clinging.")).toBeVisible();
     await page.getByRole("button", { name: "Remove bookmark" }).click();
-    await expect(
-      page.getByRole("heading", { name: "Keep the verses that stay with you" }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "No bookmarks yet" })).toBeVisible();
   });
 });

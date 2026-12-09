@@ -51,15 +51,13 @@ export function SearchDialogPanel({
         ) : null}
 
         {failed ? (
-          <p className="text-muted-foreground px-4 py-6 text-center text-xs">
+          <p className="text-muted-foreground px-4 py-6 text-xs">
             Search is unavailable right now. Try again in a moment.
           </p>
         ) : null}
 
         {loading ? (
-          <p className="text-muted-foreground px-4 py-6 text-center text-xs">
-            Preparing the search index…
-          </p>
+          <p className="text-muted-foreground px-4 py-6 text-xs">Preparing the search index…</p>
         ) : null}
 
         {!loading && results.length > 0 ? (

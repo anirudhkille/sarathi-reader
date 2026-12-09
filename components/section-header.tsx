@@ -6,7 +6,6 @@ import { SectionSummary } from "@/components/section-header/section-summary";
 import { useProgress } from "@/lib/hooks";
 import { chapterVerseIds, countReadVerses, percentRead } from "@/lib/progress";
 import type { Chapter } from "@/lib/types";
-
 export function SectionHeader({
   slug,
   chapter,
@@ -27,20 +26,9 @@ export function SectionHeader({
 
   return (
     <header data-scripture={slug} className="border-border/70 border-b pb-8">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-        <SectionIdentity
-          sectionLabel={sectionLabel}
-          sectionNative={sectionNative}
-          chapter={chapter}
-        />
-        <SectionProgressCard
-          slug={slug}
-          chapterNumber={chapter.number}
-          verseCount={chapter.verseCount}
-          sectionLabel={sectionLabel}
-          read={read}
-          percent={percent}
-        />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <SectionIdentity sectionNative={sectionNative} chapter={chapter} />
+        <SectionProgressCard verseCount={chapter.verseCount} read={read} percent={percent} />
       </div>
 
       <SectionSummary summary={chapter.summary} label={sectionLabel} />
@@ -49,7 +37,7 @@ export function SectionHeader({
         <h2 className="font-serif text-lg font-semibold">
           {chapter.verseCount} {sectionPlural.toLowerCase()}
         </h2>
-        <span className="text-muted-foreground text-[11px]">Tap a verse to begin reading</span>
+        <span className="text-muted-foreground text-[11px]">Select a verse to begin reading.</span>
       </div>
     </header>
   );

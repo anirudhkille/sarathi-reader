@@ -4,7 +4,7 @@ test.describe("search", () => {
   test("jumps to a verse from a reference", async ({ page }) => {
     await page.goto("/search");
     await page.getByRole("textbox", { name: "Search verses" }).fill("2.47");
-    await expect(page.getByText("Jump straight there")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Exact reference")).toBeVisible({ timeout: 30_000 });
 
     await page
       .getByRole("button", { name: /Verse 2\.47/ })

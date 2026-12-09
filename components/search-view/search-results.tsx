@@ -18,12 +18,11 @@ export function SearchResults({
 
   return (
     <div className="mt-8">
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3">
         <p className="text-muted-foreground text-[11px]">
           {results.length} {results.length === 1 ? "result" : "results"}
           {filter !== "all" ? " in this text" : ""}
         </p>
-        <p className="text-muted-foreground text-[10px]">Best matches first</p>
       </div>
 
       {results.length > 0 ? (
@@ -38,7 +37,7 @@ export function SearchResults({
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed px-6 py-12 text-center">
+        <div className="border-t pt-8">
           <p className="font-serif text-lg font-semibold">No verse found</p>
           <p className="text-muted-foreground mt-1.5 text-sm">
             Try a shorter phrase, a single word, or a reference like 2.47.

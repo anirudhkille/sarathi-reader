@@ -24,7 +24,12 @@ export function ContentsSheet({
 
   return (
     <>
-      <Button variant="outline" size="sm" onClick={() => setOpen(true)} className="gap-2 lg:hidden">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => setOpen(true)}
+        className="w-fit gap-2 lg:hidden"
+      >
         <List className="size-4" />
         Contents
       </Button>

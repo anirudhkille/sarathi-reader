@@ -1,6 +1,6 @@
 "use client";
 
-import { Gauge, Pause, Play, Sparkles } from "lucide-react";
+import { Focus, Gauge, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 
@@ -26,18 +26,17 @@ export function RecitationToolbar({
   onRecitationChange: () => void;
 }) {
   return (
-    <div className="border-border/70 bg-background/90 sticky top-[var(--header-height)] z-30 border-y backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[42.5rem] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3">
+    <div className="border-border bg-background sticky top-[var(--header-height)] z-30 border-y">
+      <div className="mx-auto flex max-w-[42.5rem] flex-wrap items-center gap-x-3 gap-y-2 px-6 py-3">
         <Button type="button" size="sm" className="gap-2" onClick={onToggle} aria-pressed={playing}>
           {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           {playing ? "Pause" : "Recite"}
         </Button>
-        <div className="text-muted-foreground flex items-center gap-2 text-[11px]">
-          <span className="font-mono tabular-nums">
+        <div className="text-muted-foreground flex items-center gap-3 text-[11px]">
+          <span className="tabular-nums">
             {String(current + 1).padStart(2, "0")} / {total}
           </span>
-          <span className="hidden sm:inline">·</span>
-          <span className="hidden sm:inline">{readCount} marked read</span>
+          <span className="hidden sm:inline">{readCount} read</span>
         </div>
         <div className="ml-auto flex items-center gap-2">
           <Gauge className="text-muted-foreground size-3.5" />
@@ -58,7 +57,7 @@ export function RecitationToolbar({
             aria-pressed={recitation}
             className="gap-1.5"
           >
-            <Sparkles className="size-3.5" />
+            <Focus className="size-3.5" />
             <span className="hidden sm:inline">Recitation mode</span>
             <span className="sm:hidden">Focus</span>
           </Button>
