@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { OgImage } from "@/components/og-image";
 
+export const runtime = "nodejs";
 export const alt = "A verse from the Sarathi sacred reading library";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -19,7 +20,9 @@ const ACCENTS: Record<string, string> = {
 let fontPromise: Promise<Buffer> | null = null;
 
 function loadFont() {
-  fontPromise ??= fs.readFile(path.join(process.cwd(), "assets", "NotoSerifDevanagari.ttf"));
+  fontPromise ??= fs.readFile(
+    path.join(process.cwd(), "assets", "NotoSerifDevanagari-Regular.ttf"),
+  );
   return fontPromise;
 }
 

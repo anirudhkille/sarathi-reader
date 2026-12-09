@@ -4,10 +4,12 @@ import { HomeHero } from "@/components/home/home-hero";
 import { HomeLibrarySection } from "@/components/home/home-library-section";
 import { getLibrary, getVerseOfDay } from "@/lib/data";
 
-export default async function HomePage() {
+export const revalidate = 86_400;
+
+export default function HomePage() {
   const library = getLibrary();
   const gita = library.find((entry) => entry.slug === "bhagavad-gita");
-  const { verse, date } = await getVerseOfDay();
+  const { verse, date } = getVerseOfDay();
   if (!gita) return null;
 
   return (
