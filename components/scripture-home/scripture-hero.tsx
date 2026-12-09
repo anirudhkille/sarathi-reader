@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { verseHref } from "@/lib/routes";
 import type { ScriptureLibraryEntry, Verse } from "@/lib/types";
 
@@ -47,20 +47,26 @@ export function ScriptureHero({
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {firstVerse ? (
-                <Button asChild size="lg" className="h-11 px-6">
-                  <Link href={verseHref(entry.slug, firstVerse.path)}>
-                    <BookOpen className="size-4" />
-                    Read verse {firstVerse.path.join(".")}
-                  </Link>
-                </Button>
+                <Link
+                  href={verseHref(entry.slug, firstVerse.path)}
+                  className={buttonVariants({ size: "lg", className: "h-11 px-6" })}
+                >
+                  <BookOpen className="size-4" />
+                  Read verse {firstVerse.path.join(".")}
+                </Link>
               ) : null}
               {!entry.singlePage ? (
-                <Button asChild variant="outline" size="lg" className="h-11 gap-2 px-6">
-                  <Link href={`#${entry.structure.sectionPlural.toLowerCase()}`}>
-                    Browse {entry.structure.sectionPlural.toLowerCase()}
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
+                <Link
+                  href={`#${entry.structure.sectionPlural.toLowerCase()}`}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "h-11 gap-2 px-6",
+                  })}
+                >
+                  Browse {entry.structure.sectionPlural.toLowerCase()}
+                  <ArrowRight className="size-4" />
+                </Link>
               ) : null}
             </div>
           </div>

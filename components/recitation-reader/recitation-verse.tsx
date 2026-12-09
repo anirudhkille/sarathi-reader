@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Bookmark, BookmarkCheck, Link2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { Verse } from "@/lib/types";
 import { verseReference } from "@/lib/verse";
 import { cn } from "@/lib/utils";
@@ -52,11 +52,13 @@ export function RecitationVerse({
               <Bookmark className="size-4" />
             )}
           </Button>
-          <Button variant="ghost" size="icon-sm" asChild>
-            <Link href={`#verse-${verse.path[0]}`} aria-label="Link to this verse">
-              <Link2 className="size-4" />
-            </Link>
-          </Button>
+          <Link
+            href={`#verse-${verse.path[0]}`}
+            aria-label="Link to this verse"
+            className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+          >
+            <Link2 className="size-4" />
+          </Link>
         </div>
       </div>
 

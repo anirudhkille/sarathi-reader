@@ -1,6 +1,6 @@
 # Sarathi
 
-A reader for the Bhagavad Gita, Ashtavakra Gita, Hanuman Chalisa and Ramcharitmanas. Built with Next.js App Router, React Server Components, Tailwind CSS v4 and Bun.
+A reader for the Bhagavad Gita, Ashtavakra Gita, Hanuman Chalisa and Ramcharitmanas. Built with Next.js App Router, React Server Components, Tailwind CSS v4, shadcn/ui on Base UI, and Bun.
 
 The first release includes:
 

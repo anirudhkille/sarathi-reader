@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export function BookmarksHeader({ count }: { count: number }) {
   return (
@@ -13,12 +13,10 @@ export function BookmarksHeader({ count }: { count: number }) {
             : `${count} saved ${count === 1 ? "verse" : "verses"}.`}
         </p>
       </div>
-      <Button variant="outline" asChild>
-        <Link href="/search">
-          <Search className="size-4" />
-          Search verses
-        </Link>
-      </Button>
+      <Link href="/search" className={buttonVariants({ variant: "outline" })}>
+        <Search className="size-4" />
+        Search verses
+      </Link>
     </div>
   );
 }

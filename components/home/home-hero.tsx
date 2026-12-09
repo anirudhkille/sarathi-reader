@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ContinueReading } from "@/components/continue-reading";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export function HomeHero({ verseCount }: { verseCount: number }) {
   return (
@@ -18,9 +18,12 @@ export function HomeHero({ verseCount }: { verseCount: number }) {
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <Button asChild size="lg" className="h-11 px-6">
-            <Link href="/bhagavad-gita/1">Read chapter 1</Link>
-          </Button>
+          <Link
+            href="/bhagavad-gita/1"
+            className={buttonVariants({ size: "lg", className: "h-11 px-6" })}
+          >
+            Read chapter 1
+          </Link>
           <ContinueReading />
         </div>
 

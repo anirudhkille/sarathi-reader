@@ -10,7 +10,7 @@ import { ChaptersMenu } from "@/components/site-header/chapters-menu";
 import { MobileNav } from "@/components/site-header/mobile-nav";
 import type { NavScripture } from "@/components/site-header/nav-links";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function SiteHeaderClient({ scriptures }: { scriptures: NavScripture[] }) {
@@ -42,11 +42,14 @@ export function SiteHeaderClient({ scriptures }: { scriptures: NavScripture[] })
 
         <div className="ml-auto flex items-center gap-0.5">
           <SearchCommand className="text-foreground hover:bg-muted sm:border-border sm:bg-card sm:text-muted-foreground w-9 border-transparent bg-transparent px-0 sm:w-auto sm:border sm:px-3" />
-          <Button variant="ghost" size="icon" asChild>
-            <Link href="/bookmarks" aria-label="Bookmarks" title="Bookmarks">
-              <BookMarked className="size-[18px]" strokeWidth={1.75} />
-            </Link>
-          </Button>
+          <Link
+            href="/bookmarks"
+            aria-label="Bookmarks"
+            title="Bookmarks"
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
+          >
+            <BookMarked className="size-[18px]" strokeWidth={1.75} />
+          </Link>
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>

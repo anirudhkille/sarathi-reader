@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export function BookmarksEmpty() {
   return (
@@ -9,9 +9,9 @@ export function BookmarksEmpty() {
         Use the bookmark button while reading. You can add a note to any saved verse. Bookmarks and
         notes stay in this browser.
       </p>
-      <Button asChild className="mt-6">
-        <Link href="/bhagavad-gita/1/1">Read verse 1.1</Link>
-      </Button>
+      <Link href="/bhagavad-gita/1/1" className={buttonVariants({ className: "mt-6" })}>
+        Read verse 1.1
+      </Link>
     </div>
   );
 }

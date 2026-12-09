@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -11,18 +11,14 @@ export default function NotFound() {
         The verse or chapter may have moved. Search the library or return to the home page.
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <Button asChild>
-          <Link href="/">
-            <ArrowLeft className="size-4" />
-            Go to the library
-          </Link>
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href="/search">
-            <Search className="size-4" />
-            Search verses
-          </Link>
-        </Button>
+        <Link href="/" className={buttonVariants()}>
+          <ArrowLeft className="size-4" />
+          Go to the library
+        </Link>
+        <Link href="/search" className={buttonVariants({ variant: "outline" })}>
+          <Search className="size-4" />
+          Search verses
+        </Link>
       </div>
     </div>
   );
