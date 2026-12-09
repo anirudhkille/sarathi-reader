@@ -1,0 +1,105 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Literata, Noto_Serif_Devanagari } from "next/font/google";
+import { Providers } from "@/components/providers";
+import { PwaRegister } from "@/components/pwa-register";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { Toaster } from "@/components/ui/sonner";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const literata = Literata({
+  subsets: ["latin"],
+  variable: "--font-literata",
+  display: "swap",
+});
+
+const devanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "600"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Sarathi — Sacred reading",
+    template: "%s · Sarathi",
+  },
+  description:
+    "Read the Bhagavad Gita, Ashtavakra Gita, Hanuman Chalisa and Ramcharitmanas in a quiet, distraction-free reader. Sanskrit, transliteration, translation and word meanings.",
+  applicationName: "Sarathi",
+  authors: [{ name: "Sarathi" }],
+  keywords: [
+    "Bhagavad Gita",
+    "Ashtavakra Gita",
+    "Hanuman Chalisa",
+    "Ramcharitmanas",
+    "Sanskrit",
+    "sacred texts",
+    "reading",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "Sarathi",
+    title: "Sarathi — Sacred reading",
+    description: "A quiet, beautiful reader for the Bhagavad Gita and other sacred texts.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sarathi — Sacred reading",
+    description: "A quiet, beautiful reader for the Bhagavad Gita and other sacred texts.",
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FCFAF5" },
+    { media: "(prefers-color-scheme: dark)", color: "#14151F" },
+  ],
+  colorScheme: "light dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${literata.variable} ${devanagari.variable}`}
+    >
+      <body className="flex min-h-svh flex-col">
+        <a
+          href="#main-content"
+          className="bg-primary text-primary-foreground fixed top-3 left-3 z-[100] -translate-y-20 rounded-lg px-4 py-2 text-sm font-medium shadow-lg transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Providers>
+          <SiteHeader />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <Toaster position="bottom-right" closeButton richColors />
+          <PwaRegister />
+        </Providers>
+      </body>
+    </html>
+  );
+}

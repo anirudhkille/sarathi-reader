@@ -1,0 +1,7 @@
+.next
+node_modules
+data
+public/search-index.json
+tmp-data
+.cache
+bun.lock
