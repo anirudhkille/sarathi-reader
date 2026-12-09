@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function BookmarksEmpty() {
   return (
     <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed px-6 py-16 text-center">
-      <span className="bg-primary/10 text-primary flex size-14 items-center justify-center rounded-full">
+      <span className="bg-primary/10 text-primary-ink flex size-14 items-center justify-center rounded-full">
         <BookMarked className="size-6" strokeWidth={1.5} />
       </span>
       <h2 className="mt-5 font-serif text-xl font-semibold">Keep the verses that stay with you</h2>

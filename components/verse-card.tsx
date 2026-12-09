@@ -81,14 +81,14 @@ function VerseCardHeader({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="verse-label text-[var(--scripture-accent)]">{label}</span>
+      <span className="verse-label text-[var(--scripture-ink)]">{label}</span>
       {type ? (
         <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[9px] font-medium tracking-wide uppercase">
           {type}
         </span>
       ) : null}
       {isRead ? (
-        <span className="text-primary ml-auto flex items-center gap-1 text-[10px] font-medium">
+        <span className="text-primary-ink ml-auto flex items-center gap-1 text-[10px] font-medium">
           <Check className="size-3" /> Read
         </span>
       ) : null}

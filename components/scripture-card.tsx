@@ -27,18 +27,16 @@ export function ScriptureCard({
           className="rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase"
           style={{
             background: "var(--scripture-soft)",
-            color: "var(--scripture-accent)",
+            color: "var(--scripture-ink)",
           }}
         >
           {scripture.tradition}
         </span>
-        <ArrowRight className="text-muted-foreground/40 size-4 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:text-[var(--scripture-accent)]" />
+        <ArrowRight className="text-muted-foreground/40 size-4 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:text-[var(--scripture-ink)]" />
       </div>
 
       <div className={featured ? "mt-6" : "mt-5"}>
-        <p className="font-sanskrit text-sm text-[var(--scripture-accent)]">
-          {scripture.nativeTitle}
-        </p>
+        <p className="font-sanskrit text-sm text-[var(--scripture-ink)]">{scripture.nativeTitle}</p>
         <h3
           className={
             featured

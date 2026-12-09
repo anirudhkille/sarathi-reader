@@ -24,7 +24,7 @@ export function SectionSummary({ summary, label }: { summary?: string; label: st
               </span>
               <ChevronRight className="text-muted-foreground/50 size-3.5" />
             </span>
-            <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--scripture-accent)]">
+            <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--scripture-ink)]">
               {open ? "Close" : "Read summary"}
               <ChevronDown
                 className={cn("size-4 transition-transform duration-300", open && "rotate-180")}

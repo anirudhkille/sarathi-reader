@@ -25,7 +25,7 @@ export function BookmarkCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="verse-label text-[var(--scripture-accent)]">{bookmark.reference}</p>
+          <p className="verse-label text-[var(--scripture-ink)]">{bookmark.reference}</p>
           <p className="text-muted-foreground mt-1 text-xs">{scriptureTitle}</p>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
@@ -36,7 +36,7 @@ export function BookmarkCard({
             aria-label={`${bookmark.note ? "Edit" : "Add"} note`}
             title={bookmark.note ? "Edit note" : "Add note"}
           >
-            <FileText className={bookmark.note ? "text-primary size-4" : "size-4"} />
+            <FileText className={bookmark.note ? "text-primary-ink size-4" : "size-4"} />
           </Button>
           <Button
             variant="ghost"
@@ -70,7 +70,7 @@ export function BookmarkCard({
             {bookmark.translation}
           </p>
         ) : null}
-        <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--scripture-accent)]">
+        <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--scripture-ink)]">
           Open verse
           <ArrowUpRight className="size-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>

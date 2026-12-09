@@ -16,13 +16,13 @@ export function SectionIdentity({
     <div className="flex items-start gap-4 sm:gap-5">
       <span
         className="flex size-14 shrink-0 items-center justify-center rounded-full font-serif text-xl font-semibold tabular-nums sm:size-16 sm:text-2xl"
-        style={{ backgroundColor: "var(--scripture-soft)", color: "var(--scripture-accent)" }}
+        style={{ backgroundColor: "var(--scripture-soft)", color: "var(--scripture-ink)" }}
         aria-hidden="true"
       >
         {String(chapter.number).padStart(2, "0")}
       </span>
       <div>
-        <p className="verse-label text-[var(--scripture-accent)]">
+        <p className="verse-label text-[var(--scripture-ink)]">
           {sectionLabel} {chapter.number}
           <span className="font-sanskrit text-muted-foreground ml-2 tracking-normal normal-case">
             {sectionNative}

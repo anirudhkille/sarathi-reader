@@ -35,7 +35,7 @@ export function RecitationVerse({
       aria-labelledby={`label-${verse.id}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <p id={`label-${verse.id}`} className="verse-label text-[var(--scripture-accent)]">
+        <p id={`label-${verse.id}`} className="verse-label text-[var(--scripture-ink)]">
           {verseReference(verse)}
         </p>
         <div className="flex items-center gap-0.5">

@@ -36,7 +36,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-border/50 border-t">
-        <p className="text-muted-foreground/70 mx-auto max-w-6xl px-6 py-4 text-[11px]">
+        <p className="text-muted-foreground mx-auto max-w-6xl px-6 py-4 text-[11px]">
           Sanskrit and transliteration are public domain. Translation credits appear beneath each
           verse.
         </p>

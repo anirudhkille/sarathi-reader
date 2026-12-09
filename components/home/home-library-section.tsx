@@ -9,7 +9,7 @@ export function HomeLibrarySection({ library }: { library: ScriptureLibraryEntry
     >
       <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
         <div className="mb-8 max-w-xl">
-          <p className="verse-label text-primary">The library</p>
+          <p className="verse-label text-primary-ink">The library</p>
           <h2
             id="library-heading"
             className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl"

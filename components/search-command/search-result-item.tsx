@@ -19,7 +19,7 @@ export function SearchResultItem({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline justify-between gap-2">
-          <span className="text-primary truncate text-xs font-medium">{entry.reference}</span>
+          <span className="text-primary-ink truncate text-xs font-medium">{entry.reference}</span>
           <span className="text-muted-foreground shrink-0 text-[10px] tracking-wide uppercase">
             {entry.scriptureTitle}
           </span>

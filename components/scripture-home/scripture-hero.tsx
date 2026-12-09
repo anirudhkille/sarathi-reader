@@ -34,7 +34,7 @@ export function ScriptureHero({
 
         <div className="grid gap-8 lg:grid-cols-[1fr_18rem] lg:items-end">
           <div className="max-w-3xl">
-            <p className="verse-label text-[var(--scripture-accent)]">{entry.tradition}</p>
+            <p className="verse-label text-[var(--scripture-ink)]">{entry.tradition}</p>
             <h1 className="mt-3 font-serif text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
               {entry.title}
             </h1>

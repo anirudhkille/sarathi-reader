@@ -22,7 +22,7 @@ export function SearchResultCard({
       className="group bg-card block w-full rounded-xl border p-5 text-left shadow-sm transition-colors hover:border-[var(--scripture-accent)]/45"
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="verse-label text-[var(--scripture-accent)]">{entry.reference}</span>
+        <span className="verse-label text-[var(--scripture-ink)]">{entry.reference}</span>
         <span className="text-muted-foreground text-[10px] tracking-wide uppercase">
           {entry.scriptureTitle}
         </span>
@@ -57,7 +57,7 @@ export function DirectMatchCard({ entry, onSelect }: { entry: SearchEntry; onSel
         data-scripture={entry.scripture}
         className="group bg-card flex w-full items-center gap-4 rounded-xl border p-4 text-left shadow-sm transition-colors hover:border-[var(--scripture-accent)]/45"
       >
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[var(--scripture-soft)] font-serif text-sm font-semibold text-[var(--scripture-accent)]">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[var(--scripture-soft)] font-serif text-sm font-semibold text-[var(--scripture-ink)]">
           {entry.path[0]}.{entry.path[1]}
         </span>
         <span className="min-w-0 flex-1">

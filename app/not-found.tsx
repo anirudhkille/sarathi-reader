@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[65vh] max-w-xl flex-col items-center justify-center px-6 py-20 text-center">
       <BrandMark className="text-accent size-12" />
-      <p className="verse-label text-primary mt-6">404</p>
+      <p className="verse-label text-primary-ink mt-6">404</p>
       <h1 className="mt-2 font-serif text-3xl tracking-tight">This page has wandered off</h1>
       <p className="text-muted-foreground mt-3 max-w-sm text-sm leading-relaxed">
         The verse or chapter you are looking for may have moved. Try searching the library, or

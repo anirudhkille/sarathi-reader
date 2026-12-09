@@ -23,7 +23,7 @@ export function SearchResults({
           {results.length} {results.length === 1 ? "result" : "results"}
           {filter !== "all" ? " in this text" : ""}
         </p>
-        <p className="text-muted-foreground/70 text-[10px]">Best matches first</p>
+        <p className="text-muted-foreground text-[10px]">Best matches first</p>
       </div>
 
       {results.length > 0 ? (

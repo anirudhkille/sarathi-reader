@@ -21,7 +21,7 @@ export function ContinueReading() {
       className="group bg-card/70 h-11 max-w-full gap-2.5 px-5"
     >
       <Link href={verseHref(last.scripture, last.path, singlePage)}>
-        <BookOpen className="text-primary size-4" strokeWidth={1.75} />
+        <BookOpen className="text-primary-ink size-4" strokeWidth={1.75} />
         <span className="truncate">
           <span className="text-muted-foreground">Continue</span>{" "}
           <span className="font-medium">{last.reference}</span>

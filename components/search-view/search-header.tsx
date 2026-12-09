@@ -1,7 +1,7 @@
 export function SearchHeader({ onReference }: { onReference: (value: string) => void }) {
   return (
     <div className="text-center">
-      <p className="verse-label text-primary">Find a passage</p>
+      <p className="verse-label text-primary-ink">Find a passage</p>
       <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
         Search the library
       </h1>

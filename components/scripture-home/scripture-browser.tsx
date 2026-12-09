@@ -11,7 +11,7 @@ export function ScriptureBrowser({ entry }: { entry: ScriptureLibraryEntry }) {
     >
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="verse-label text-[var(--scripture-accent)]">
+          <p className="verse-label text-[var(--scripture-ink)]">
             {entry.structure.sectionNative} · {entry.structure.sectionPlural}
           </p>
           <h2
@@ -56,7 +56,7 @@ function TranslationNote() {
 function SourceNote({ entry }: { entry: ScriptureLibraryEntry }) {
   return (
     <div className="bg-card/50 mt-12 flex items-start gap-3 rounded-xl border px-4 py-3.5">
-      <ScrollText className="mt-0.5 size-4 shrink-0 text-[var(--scripture-accent)]" />
+      <ScrollText className="mt-0.5 size-4 shrink-0 text-[var(--scripture-ink)]" />
       <p className="text-muted-foreground text-xs leading-relaxed">
         Source:{" "}
         <a

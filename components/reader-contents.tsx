@@ -31,7 +31,7 @@ function ContentsList({
   return (
     <div className="space-y-6">
       <div>
-        <p className="verse-label text-[var(--scripture-accent)]">Contents</p>
+        <p className="verse-label text-[var(--scripture-ink)]">Contents</p>
         <p className="mt-1.5 font-serif text-base font-semibold">{title}</p>
       </div>
 
@@ -51,7 +51,7 @@ function ContentsList({
                   className={cn(
                     "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors",
                     active
-                      ? "bg-[var(--scripture-soft)] font-medium text-[var(--scripture-accent)]"
+                      ? "bg-[var(--scripture-soft)] font-medium text-[var(--scripture-ink)]"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
@@ -83,7 +83,7 @@ function ContentsList({
                 className={cn(
                   "flex h-8 items-center justify-center rounded-md font-mono text-[11px] tabular-nums transition-colors",
                   active
-                    ? "bg-[var(--scripture-accent)] font-semibold text-white"
+                    ? "bg-[var(--scripture-soft)] font-semibold text-[var(--scripture-ink)]"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >

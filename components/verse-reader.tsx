@@ -56,11 +56,11 @@ export function VerseReader({
       aria-labelledby="verse-reference"
     >
       <div className="flex items-center justify-between gap-3">
-        <p id="verse-reference" className="verse-label text-[var(--scripture-accent)]">
+        <p id="verse-reference" className="verse-label text-[var(--scripture-ink)]">
           {reference}
         </p>
         {actions.isRead ? (
-          <span className="text-primary inline-flex items-center gap-1 text-[10px] font-medium">
+          <span className="text-primary-ink inline-flex items-center gap-1 text-[10px] font-medium">
             <Check className="size-3" /> Read
           </span>
         ) : (
@@ -104,7 +104,7 @@ export function VerseReader({
 
       <VersePagination previous={previous} next={next} />
 
-      <p className="text-muted-foreground/70 mt-6 text-center text-[10px]">
+      <p className="text-muted-foreground mt-6 text-center text-[10px]">
         <span className="hidden sm:inline">Use ← → to move between verses · </span>
         Swipe left or right on a touch screen
       </p>

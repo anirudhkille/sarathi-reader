@@ -22,7 +22,7 @@ export function VerseOfTheDay({ entry, date }: { entry: SearchEntry; date: Date 
       </span>
       <div className="relative">
         <div className="flex items-center justify-between gap-3">
-          <p className="verse-label flex items-center gap-2 text-[var(--scripture-accent)]">
+          <p className="verse-label flex items-center gap-2 text-[var(--scripture-ink)]">
             <Sunrise className="size-3.5" strokeWidth={1.75} />
             Verse of the day
           </p>
@@ -52,7 +52,7 @@ export function VerseOfTheDay({ entry, date }: { entry: SearchEntry; date: Date 
           </div>
           <Link
             href={verseHref(entry.scripture, entry.path, entry.scripture === "hanuman-chalisa")}
-            className="group inline-flex items-center gap-1.5 rounded-lg px-1 text-xs font-medium text-[var(--scripture-accent)] hover:underline"
+            className="group inline-flex items-center gap-1.5 rounded-lg px-1 text-xs font-medium text-[var(--scripture-ink)] hover:underline"
           >
             Read this verse
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

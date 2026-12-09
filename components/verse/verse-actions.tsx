@@ -49,7 +49,7 @@ export function VerseActions({
       </Button>
       <Button
         variant="ghost"
-        className={cn(actionClass, isRead ? "text-primary" : "text-muted-foreground")}
+        className={cn(actionClass, isRead ? "text-primary-ink" : "text-muted-foreground")}
         onClick={onRead}
         aria-pressed={isRead}
       >
