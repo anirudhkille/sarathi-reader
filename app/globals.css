@@ -182,6 +182,19 @@
     text-transform: uppercase;
   }
 
+  .settings-heading {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
   .hero-glow {
     background-image: radial-gradient(
       ellipse 70% 55% at 50% -5%,
