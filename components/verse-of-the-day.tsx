@@ -4,7 +4,7 @@ import { verseHref } from "@/lib/routes";
 import type { SearchEntry } from "@/lib/types";
 import { formatLongDate } from "@/lib/utils";
 
-export function VerseOfTheDay({ entry, date = new Date() }: { entry: SearchEntry; date?: Date }) {
+export function VerseOfTheDay({ entry, date }: { entry: SearchEntry; date: Date }) {
   const translation = entry.en || entry.hi;
   const lang =
     entry.scripture === "bhagavad-gita" || entry.scripture === "ashtavakra-gita" ? "sa" : "awa";
@@ -31,7 +31,7 @@ export function VerseOfTheDay({ entry, date = new Date() }: { entry: SearchEntry
           </p>
         </div>
 
-        <p className="reading-text font-sanskrit text-sanskrit mt-6 line-clamp-4 text-[1.3rem] leading-[1.9] whitespace-pre-line">
+        <p className="font-sanskrit text-sanskrit mt-6 line-clamp-4 text-[1.3rem] leading-[1.9] whitespace-pre-line">
           {entry.sanskrit}
         </p>
 

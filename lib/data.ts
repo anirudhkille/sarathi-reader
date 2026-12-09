@@ -74,7 +74,7 @@ export function getVerseOfDay(date = new Date()) {
   // A fixed odd multiplier spreads consecutive days across the collection
   // while remaining perfectly deterministic for every visitor.
   const index = Math.abs((dayNumber * 2_654_435_761) >>> 0) % pool.length;
-  return { verse: pool[index], dayNumber };
+  return { verse: pool[index], dayNumber, date: new Date(dayNumber * 86_400_000) };
 }
 
 export function getNeighbouringSections(slug: string, section: number | string) {
