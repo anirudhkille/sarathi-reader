@@ -48,6 +48,14 @@ Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for canonical URLs, Open Graph
 | `bun run lint`       | oxlint, including maximum file and function length         |
 | `bun run format`     | Prettier with Tailwind class sorting                       |
 | `bun run check`      | Typecheck, lint and formatting check                       |
+| `bun run test`       | Vitest unit, storage and data-integrity tests              |
+| `bun run test:e2e`   | Playwright desktop and mobile UI tests, including axe      |
+| `bun run test:all`   | Unit tests followed by the full browser suite              |
+
+The browser suite starts its own dev server on port 3300 and uses the installed Chrome.
+It covers reading navigation, search, bookmarks and notes, settings persistence,
+progress, keyboard and swipe navigation, legacy redirects, all four scriptures, and
+accessibility scans on the main routes.
 
 ## Architecture
 
