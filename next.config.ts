@@ -13,6 +13,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/chapter/:id",
+        destination: "/bhagavad-gita/:id",
+        permanent: true,
+      },
+      {
+        source: "/chapter/:id/verse/:verse",
+        destination: "/bhagavad-gita/:id/:verse",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -187,7 +187,7 @@ function searchReference(
   if (singlePage) return `${scriptureTitle} · ${verse.label ?? "Verse"}`;
   if (!chapter) return scriptureTitle;
   if (chapter.number && verse.verse !== undefined) {
-    return `${chapter.name || chapter.englishName} ${chapter.number}.${verse.verse}`;
+    return `Verse ${chapter.number}.${verse.verse}`;
   }
   return `${scriptureTitle} · ${verse.label ?? verse.id}`;
 }

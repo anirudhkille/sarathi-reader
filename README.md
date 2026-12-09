@@ -1,36 +1,149 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sarathi
 
-## Getting Started
+A fast, quiet, distraction-free reader for the Bhagavad Gita and other sacred texts. Built with Next.js App Router, React Server Components, Tailwind CSS v4 and Bun.
 
-First, run the development server:
+The first release includes:
+
+- **Bhagavad Gita** — 18 chapters, 701 verses, Sanskrit, transliteration, word meanings, English and Hindi translations
+- **Ashtakavakra Gita** — 20 chapters, 298 verses
+- **Hanuman Chalisa** — 43 verses in a continuous recitation reader
+- **Ramcharitmanas** — 7 kandas, 1,074 doha groups in the original Awadhi
+
+Every text shares one generic reader, one search index, one bookmark store and one set of reading preferences.
+
+## Requirements
+
+- [Bun](https://bun.sh) 1.4+
+- Node.js 20+ (Next.js runtime)
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+bun run build-data
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`bun run build-data` downloads the upstream datasets once into `.cache/sources`, then writes normalized JSON into `data/` and `public/search-index.json`. The generated data is committed, so the app can be built without network access after the first data build.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Production
 
-## Learn More
+```bash
+bun run build
+bun start
+```
 
-To learn more about Next.js, take a look at the following resources:
+Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for canonical URLs, Open Graph metadata, `robots.txt` and `sitemap.xml`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command              | Purpose                                                    |
+| -------------------- | ---------------------------------------------------------- |
+| `bun dev`            | Start the development server                               |
+| `bun run build-data` | Rebuild all normalized scripture data and the search index |
+| `bun run build`      | Production build                                           |
+| `bun run typecheck`  | TypeScript checks                                          |
+| `bun run lint`       | oxlint, including maximum file and function length         |
+| `bun run format`     | Prettier with Tailwind class sorting                       |
+| `bun run check`      | Typecheck, lint and formatting check                       |
 
-## Deploy on Vercel
+## Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+  page.tsx                         Library home + verse of the day
+  [scripture]/page.tsx             Scripture landing page
+  [scripture]/[...path]/page.tsx   Generic section/verse reader
+  bookmarks/page.tsx               Saved verses
+  search/page.tsx                  Full search
+  og/route.tsx                     Generated social image
+  manifest.ts, robots.ts, sitemap.ts
+components/                        Reader UI and shadcn/ui primitives
+lib/
+  scriptures.ts                    The only config needed to add a text
+  translations.ts                  Swappable translator credits
+  data.ts                          Server-side JSON loaders
+  storage.ts                       Safe localStorage helpers
+data/                              Generated normalized JSON
+scripts/build-data.ts              One-shot data pipeline
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Adding a scripture
+
+1. Generate `data/<slug>/chapters.json` and `data/<slug>/verses/<section>.json` using the canonical `Verse` and `Chapter` types.
+2. Add a `ScriptureMeta` entry to `lib/scriptures.ts`.
+3. Add translator credits to `lib/translations.ts`.
+4. Add the source to `scripts/build-data.ts` if the data should be reproducible.
+5. Run `bun run build-data`.
+
+No new page code is required. Routes, static params, search, bookmarks, progress and settings are all driven by the config and the generated `data/library.json`.
+
+The normalized verse shape is:
+
+```ts
+{
+  id: string;
+  path: string[];
+  type: "shloka" | "doha" | "chaupai" | "sortha" | "chhand" | "group";
+  original: string;
+  sanskrit: string;              // alias of original
+  transliteration?: string;
+  wordMeanings?: string;
+  translations: { en?: string; hi?: string };
+  label?: string;
+}
+```
+
+## Data and translation credits
+
+Sanskrit and Awadhi source texts are public domain. Translation availability and licensing differ by dataset, so each source is listed here and translator names are shown beneath every translated verse.
+
+### Bhagavad Gita
+
+- Source: [gita/gita](https://github.com/gita/gita)
+- License: [The Unlicense](https://github.com/gita/gita/blob/main/LICENSE) (public domain)
+- English: **Shri Purohit Swami** (1935), published in the gita/gita dataset
+- Hindi: **Swami Ramsukhdas**, published in the gita/gita dataset
+- Transliteration and word meanings: gita/gita dataset
+
+### Ashtavakra Gita
+
+- Source: [dhrmaorg/ashtavakra_gita](https://github.com/dhrmaorg/ashtavakra_gita)
+- Sanskrit, transliteration and chapter metadata: the upstream dataset
+- English: **John Henry Richards**
+- Hindi: **Vedic Scriptures**
+- The upstream repository does not declare a single blanket license. Verify the rights for your jurisdiction and intended use before republishing commercially.
+
+### Hanuman Chalisa
+
+- Source: [anonatul/hanuman-chalisa-api](https://github.com/anonatul/hanuman-chalisa-api)
+- Original Awadhi text and transliteration: the upstream dataset
+- English meaning: the upstream dataset
+- Hindi prose meaning is not present in the dataset. When Hindi is selected, the reader clearly falls back to English rather than inventing a translation.
+- The upstream repository does not declare a blanket license. Verify before commercial republication.
+
+### Ramcharitmanas
+
+- Source: [WirelessAlien/Ramcharitmanas](https://github.com/WirelessAlien/Ramcharitmanas)
+- License: [The Unlicense](https://github.com/WirelessAlien/Ramcharitmanas/blob/main/LICENSE) (public domain)
+- Original Awadhi text only. The dataset has no complete English or Hindi prose translation.
+- Each JSON entry is presented as one doha group. Kanda names, transliterations and short descriptions were written for this reader.
+
+If you replace a translation, update `lib/translations.ts` and the author preference in `scripts/build-data.ts`, then rebuild the data.
+
+## Design and accessibility
+
+- Warm paper light theme, deep indigo night theme and a dedicated sepia reading theme
+- Noto Serif Devanagari for Sanskrit and Awadhi, Literata for reading text, Inter for UI
+- Mobile-first 680px reading measure, max 1200px layout
+- Semantic headings, `lang="sa"` and `lang="awa"` on original text, visible focus rings, skip link and AA contrast
+- Keyboard verse navigation with `←` and `→`; swipe navigation on touch screens
+- Reduced-motion support for page transitions and auto-scroll
+- Personalized reading settings, progress, bookmarks and notes are stored only in `localStorage`
+- PWA manifest and a small offline service worker; visited pages remain available offline
+
+## License
+
+Application code is released under the MIT License. Scripture texts and translations retain the licenses and credits of their upstream sources listed above.
