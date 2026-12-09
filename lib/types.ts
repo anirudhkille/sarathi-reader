@@ -110,6 +110,12 @@ export interface LastRead {
   updatedAt: number;
 }
 
+export interface VerseNavigation {
+  href: string;
+  label: string;
+  sublabel: string;
+}
+
 export interface ReadingProgress {
   read: Record<string, boolean>;
   lastRead: LastRead | null;
