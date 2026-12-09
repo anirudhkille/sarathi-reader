@@ -1,10 +1,11 @@
 import type { Chapter } from "@/lib/types";
 
 export function chapterVerseIds(slug: string, chapter: Chapter) {
-  return Array.from(
-    { length: chapter.verseCount },
-    (_, index) => `${slug}:${chapter.number}.${index + 1}`,
-  );
+  return chapterVerseIdsByCount(slug, chapter.number, chapter.verseCount);
+}
+
+export function chapterVerseIdsByCount(slug: string, chapter: number | string, verseCount: number) {
+  return Array.from({ length: verseCount }, (_, index) => `${slug}:${chapter}.${index + 1}`);
 }
 
 export function countReadVerses(ids: string[], read: Record<string, boolean>) {

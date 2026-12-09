@@ -22,7 +22,6 @@ export function SiteHeaderClient({ scriptures }: { scriptures: NavScripture[] })
         <Link
           href="/"
           className="group focus-visible:ring-ring flex shrink-0 items-center gap-2 rounded-lg py-1 pr-1 focus-visible:ring-2 focus-visible:outline-none"
-          aria-label="Sarathi Sacred Reading — home"
         >
           <BrandMark className="text-accent size-7 transition-transform duration-500 group-hover:-rotate-6" />
           <span className="flex flex-col leading-none">

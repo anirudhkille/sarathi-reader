@@ -40,6 +40,7 @@ export function VerseCard({
   return (
     <Link
       href={href}
+      prefetch={false}
       data-scripture={slug}
       className="content-auto group bg-card block rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)] sm:p-6"
     >
