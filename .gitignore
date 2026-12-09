@@ -10,7 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# generated analysis
+/graphify-out/
 /coverage
 /test-results/
 /playwright-report/

@@ -5,3 +5,7 @@ public/search-index.json
 tmp-data
 .cache
 bun.lock
+graphify-out
+playwright-report
+test-results
+blob-report
