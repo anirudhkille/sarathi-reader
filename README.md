@@ -5,7 +5,7 @@ A fast, quiet, distraction-free reader for the Bhagavad Gita and other sacred te
 The first release includes:
 
 - **Bhagavad Gita** — 18 chapters, 701 verses, Sanskrit, transliteration, word meanings, English and Hindi translations
-- **Ashtakavakra Gita** — 20 chapters, 298 verses
+- **Ashtavakra Gita** — 20 chapters, 298 verses
 - **Hanuman Chalisa** — 43 verses in a continuous recitation reader
 - **Ramcharitmanas** — 7 kandas, 1,074 doha groups in the original Awadhi
 
@@ -67,7 +67,9 @@ lib/
   data.ts                          Server-side JSON loaders
   storage.ts                       Safe localStorage helpers
 data/                              Generated normalized JSON
-scripts/build-data.ts              One-shot data pipeline
+scripts/build-data.ts              Data pipeline entry point
+scripts/builders/                  One builder per scripture + search index
+scripts/data/                      Source URLs, IO, normalization helpers
 ```
 
 ### Adding a scripture

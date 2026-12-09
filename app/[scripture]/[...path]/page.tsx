@@ -20,8 +20,6 @@ interface PageProps {
   params: Promise<{ scripture: string; path: string[] }>;
 }
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getAllStaticPaths();
 }

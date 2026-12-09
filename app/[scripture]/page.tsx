@@ -9,8 +9,6 @@ interface PageProps {
   params: Promise<{ scripture: string }>;
 }
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getLibrary().map((scripture) => ({ scripture: scripture.slug }));
 }

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cacheLife } from "next/cache";
 import { scriptureBySlug } from "@/lib/scriptures";
 import type { Chapter, ScriptureLibraryEntry, SearchEntry, Verse } from "@/lib/types";
 
@@ -64,7 +65,11 @@ export function getSearchIndex(): SearchEntry[] {
   return readJson<SearchEntry[]>(path.join(PUBLIC_DIR, "search-index.json"));
 }
 
-export function getVerseOfDay(date = new Date()) {
+export async function getVerseOfDay() {
+  "use cache";
+  cacheLife("days");
+
+  const date = new Date();
   const dayNumber = Math.floor(
     Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86_400_000,
   );
