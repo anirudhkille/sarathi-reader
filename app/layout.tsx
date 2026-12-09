@@ -20,7 +20,7 @@ const literata = Literata({
 });
 
 const devanagari = Noto_Serif_Devanagari({
-  subsets: ["devanagari", "latin"],
+  subsets: ["devanagari"],
   weight: ["400", "600"],
   variable: "--font-devanagari",
   display: "swap",

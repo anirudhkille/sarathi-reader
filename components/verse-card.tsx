@@ -41,7 +41,7 @@ export function VerseCard({
     <Link
       href={href}
       data-scripture={slug}
-      className="group bg-card block rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)] sm:p-6"
+      className="content-auto group bg-card block rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)] sm:p-6"
     >
       <VerseCardHeader
         label={labelText}

@@ -2,7 +2,6 @@
 
 import { ThemeProvider } from "next-themes";
 import { SettingsProvider } from "@/components/settings-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -15,9 +14,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       themes={["light", "dark", "sepia"]}
       storageKey="sarathi:theme"
     >
-      <SettingsProvider>
-        <TooltipProvider delayDuration={220}>{children}</TooltipProvider>
-      </SettingsProvider>
+      <SettingsProvider>{children}</SettingsProvider>
     </ThemeProvider>
   );
 }

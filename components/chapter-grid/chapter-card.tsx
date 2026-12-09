@@ -25,7 +25,7 @@ export function ChapterCard({
     <Link
       href={`/${slug}/${chapter.number}`}
       data-scripture={slug}
-      className="group bg-card relative flex flex-col rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
+      className="content-auto group bg-card relative flex flex-col rounded-xl border p-5 shadow-sm transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
     >
       <div className="flex items-start justify-between gap-4">
         <span

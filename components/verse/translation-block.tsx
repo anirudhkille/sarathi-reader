@@ -44,7 +44,7 @@ export function TranslationBlock({
           <span>Translated by {translator?.name ?? "an anonymous translator"}</span>
         )}
         {!translation.fallback && translator ? (
-          <span className="text-muted-foreground/60">· {translator.source}</span>
+          <span className="text-muted-foreground">· {translator.source}</span>
         ) : null}
       </div>
     </>

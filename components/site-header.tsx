@@ -1,5 +1,6 @@
 import { getLibrary } from "@/lib/data";
-import { SiteHeaderClient, type NavScripture } from "@/components/site-header-client";
+import type { NavScripture } from "@/components/site-header/nav-links";
+import { SiteHeaderClient } from "@/components/site-header-client";
 
 export function SiteHeader() {
   const library = getLibrary();
