@@ -21,11 +21,11 @@ export function VerseActions({
   onRead: () => void;
 }) {
   return (
-    <div
-      className="bg-card mt-9 grid grid-cols-4 gap-1 rounded-xl border p-1.5 shadow-sm"
-      role="group"
+    <fieldset
+      className="bg-card mt-9 grid min-w-0 grid-cols-4 gap-1 rounded-xl border p-1.5 shadow-sm"
       aria-label="Verse actions"
     >
+      <legend className="sr-only">Verse actions</legend>
       <Button
         variant="ghost"
         className={actionClass}
@@ -56,6 +56,6 @@ export function VerseActions({
         <CheckCircle2 className="size-[18px]" strokeWidth={1.75} />
         {isRead ? "Read" : "Mark read"}
       </Button>
-    </div>
+    </fieldset>
   );
 }

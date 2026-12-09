@@ -5,9 +5,11 @@ import { readBookmarks, readProgress, subscribeToStorage } from "@/lib/storage";
 import type { Bookmark, ReadingProgress } from "@/lib/types";
 
 export function useMounted() {
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
-  return mounted;
+  return React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 }
 
 export function useBookmarks() {
