@@ -11,8 +11,9 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.02 50);
   --primary: oklch(0.65 0.17 50);
+  --primary-hover: oklch(0.68 0.17 50);
   --primary-foreground: oklch(0.22 0.03 50);
-  --primary-ink: oklch(0.56 0.16 50);
+  --primary-ink: oklch(0.52 0.16 50);
   --secondary: oklch(0.95 0.025 80);
   --secondary-foreground: oklch(0.35 0.04 50);
   --muted: oklch(0.95 0.015 80);
@@ -39,6 +40,7 @@
   --popover: oklch(0.21 0.025 270);
   --popover-foreground: oklch(0.93 0.015 85);
   --primary: oklch(0.74 0.15 60);
+  --primary-hover: oklch(0.78 0.15 60);
   --primary-foreground: oklch(0.17 0.02 270);
   --primary-ink: oklch(0.74 0.15 60);
   --secondary: oklch(0.26 0.03 270);
@@ -64,12 +66,13 @@
   --popover: oklch(0.95 0.03 80);
   --popover-foreground: oklch(0.32 0.04 55);
   --primary: oklch(0.55 0.14 45);
+  --primary-hover: oklch(0.5 0.14 45);
   --primary-foreground: oklch(0.98 0.01 80);
   --primary-ink: oklch(0.5 0.14 45);
   --secondary: oklch(0.9 0.04 78);
   --secondary-foreground: oklch(0.35 0.045 55);
   --muted: oklch(0.9 0.035 78);
-  --muted-foreground: oklch(0.5 0.04 60);
+  --muted-foreground: oklch(0.47 0.04 60);
   --accent: oklch(0.72 0.12 75);
   --accent-foreground: oklch(0.3 0.04 55);
   --destructive: oklch(0.55 0.18 27);
@@ -89,6 +92,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-ink: var(--primary-ink);
   --color-secondary: var(--secondary);
@@ -286,6 +290,22 @@
   --scripture-accent: oklch(0.75 0.08 200);
   --scripture-ink: oklch(0.75 0.08 200);
   --scripture-soft: oklch(0.75 0.08 200 / 0.14);
+}
+
+.sepia [data-scripture="bhagavad-gita"] {
+  --scripture-ink: oklch(0.46 0.15 50);
+}
+
+.sepia [data-scripture="ashtavakra-gita"] {
+  --scripture-ink: oklch(0.42 0.12 275);
+}
+
+.sepia [data-scripture="hanuman-chalisa"] {
+  --scripture-ink: oklch(0.45 0.18 35);
+}
+
+.sepia [data-scripture="ramcharitmanas"] {
+  --scripture-ink: oklch(0.41 0.09 200);
 }
 
 .page-enter {

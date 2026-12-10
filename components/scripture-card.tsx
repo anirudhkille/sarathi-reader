@@ -19,7 +19,7 @@ export function ScriptureCard({
         <span className="text-xs font-medium text-[var(--scripture-ink)]">
           {scripture.tradition}
         </span>
-        <ArrowRight className="text-muted-foreground/40 size-4 -translate-x-1 transition-[color,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:text-[var(--scripture-ink)]" />
+        <ArrowRight className="text-muted-foreground size-4 -translate-x-1 transition-[color,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:text-[var(--scripture-ink)]" />
       </div>
 
       <div className={featured ? "mt-6" : "mt-4"}>

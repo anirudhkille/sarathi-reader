@@ -1,6 +1,5 @@
 import {
   Command,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandList,
@@ -30,6 +29,8 @@ export function SearchDialogPanel({
   onSelect: (entry: SearchEntry) => void;
   onClose: () => void;
 }) {
+  const hasResults = Boolean(directMatch) || results.length > 0;
+
   return (
     <Command shouldFilter={false} className="bg-popover">
       <CommandInput
@@ -38,38 +39,43 @@ export function SearchDialogPanel({
         placeholder="Search verses, words, or try 2.47…"
         aria-label="Search verses"
       />
+      {query.trim().length < 2 ? <SearchPrompt /> : null}
+
+      {failed ? (
+        <p className="text-muted-foreground px-4 py-6 text-xs">
+          Search is unavailable right now. Try again in a moment.
+        </p>
+      ) : null}
+
+      {loading && query.trim().length >= 2 ? (
+        <p className="text-muted-foreground px-4 py-6 text-xs">Preparing the search index…</p>
+      ) : null}
+
+      {!loading && !failed && query.trim().length >= 2 && !hasResults ? (
+        <p className="text-muted-foreground px-4 py-6 text-xs">
+          No verse found. Try a shorter phrase.
+        </p>
+      ) : null}
       <CommandList className="max-h-[min(60vh,32rem)]">
-        {query.trim().length < 2 ? <SearchPrompt /> : null}
-
-        {directMatch ? (
+        {hasResults ? (
           <>
-            <CommandGroup heading="Jump to verse">
-              <DirectMatchItem entry={directMatch} onSelect={() => onSelect(directMatch)} />
-            </CommandGroup>
-            <CommandSeparator />
+            {directMatch ? (
+              <>
+                <CommandGroup heading="Jump to verse">
+                  <DirectMatchItem entry={directMatch} onSelect={() => onSelect(directMatch)} />
+                </CommandGroup>
+                <CommandSeparator />
+              </>
+            ) : null}
+
+            {results.length > 0 ? (
+              <CommandGroup heading="Verses">
+                {results.map((entry) => (
+                  <SearchResultItem key={entry.id} entry={entry} onSelect={() => onSelect(entry)} />
+                ))}
+              </CommandGroup>
+            ) : null}
           </>
-        ) : null}
-
-        {failed ? (
-          <p className="text-muted-foreground px-4 py-6 text-xs">
-            Search is unavailable right now. Try again in a moment.
-          </p>
-        ) : null}
-
-        {loading ? (
-          <p className="text-muted-foreground px-4 py-6 text-xs">Preparing the search index…</p>
-        ) : null}
-
-        {!loading && results.length > 0 ? (
-          <CommandGroup heading="Verses">
-            {results.map((entry) => (
-              <SearchResultItem key={entry.id} entry={entry} onSelect={() => onSelect(entry)} />
-            ))}
-          </CommandGroup>
-        ) : null}
-
-        {!loading && !failed && query.trim().length >= 2 && results.length === 0 && !directMatch ? (
-          <CommandEmpty>No verse found. Try a shorter phrase.</CommandEmpty>
         ) : null}
       </CommandList>
       <div className="bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-3 py-2 text-[10px]">

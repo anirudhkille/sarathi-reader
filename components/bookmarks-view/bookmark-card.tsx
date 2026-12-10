@@ -79,7 +79,7 @@ export function BookmarkCard({
           onClick={onNote}
           className="border-accent bg-secondary hover:bg-secondary/80 text-foreground/75 mt-4 block w-full rounded-xl border-l-2 px-4 py-3 text-left text-xs leading-relaxed"
         >
-          <span className="text-muted-foreground mb-1 block text-[10px] font-medium">Note</span>
+          <span className="text-secondary-foreground mb-1 block text-[10px] font-medium">Note</span>
           {bookmark.note}
         </button>
       ) : null}

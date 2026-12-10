@@ -31,7 +31,7 @@ export function ThemeSetting({
           <ToggleGroupItem
             key={theme.value}
             value={theme.value}
-            className="aria-pressed:border-primary aria-pressed:bg-primary/10"
+            className="aria-pressed:border-primary"
           >
             {theme.label}
           </ToggleGroupItem>
