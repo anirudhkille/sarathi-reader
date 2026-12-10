@@ -22,7 +22,7 @@ export function ChapterCard({
       data-slug={slug}
       data-chapter={chapter.number}
       data-total={chapter.verseCount}
-      className="content-auto group bg-card relative flex flex-col rounded-xl border p-6 transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
+      className="content-auto group bg-card relative flex flex-col rounded-xl border p-6 transition-colors duration-200 ease-out hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
     >
       <div className="flex items-start justify-between gap-4">
         <span
@@ -42,7 +42,7 @@ export function ChapterCard({
           </span>
           <span
             data-chapter-arrow
-            className="text-muted-foreground/40 size-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--scripture-ink)]"
+            className="text-muted-foreground/40 size-4 transition-[color,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--scripture-ink)]"
           >
             <ArrowUpRight className="size-4" />
           </span>

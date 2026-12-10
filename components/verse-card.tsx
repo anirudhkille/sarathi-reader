@@ -42,7 +42,7 @@ export function VerseCard({
       href={href}
       prefetch={false}
       data-scripture={slug}
-      className="content-auto group bg-card block rounded-xl border p-6 transition-colors duration-300 hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
+      className="content-auto group bg-card block rounded-xl border p-6 transition-colors duration-200 ease-out hover:border-[var(--scripture-accent)]/45 focus-visible:border-[var(--scripture-accent)]"
     >
       <VerseCardHeader
         label={labelText}

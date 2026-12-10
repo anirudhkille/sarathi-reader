@@ -15,8 +15,8 @@ export function SectionProgressCard({
       </div>
       <div className="bg-primary/15 mt-2.5 h-1.5 overflow-hidden rounded-full">
         <div
-          className="bg-primary h-full rounded-full transition-[width] duration-500"
-          style={{ width: `${percent}%` }}
+          className="bg-primary h-full w-full origin-left rounded-full transition-transform duration-300 ease-out"
+          style={{ transform: `scaleX(${percent / 100})` }}
         />
       </div>
       <p className="text-muted-foreground mt-2.5 text-[11px]">

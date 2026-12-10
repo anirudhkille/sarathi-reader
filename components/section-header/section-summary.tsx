@@ -16,7 +16,7 @@ export function SectionSummary({ summary, label }: { summary?: string; label: st
           <span className="text-sm font-medium">{label} summary</span>
           <ChevronDown
             className={cn(
-              "text-muted-foreground size-4 transition-transform duration-300",
+              "text-muted-foreground size-4 transition-transform duration-200 ease-out",
               open && "rotate-180",
             )}
           />

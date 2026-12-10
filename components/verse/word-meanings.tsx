@@ -21,7 +21,7 @@ export function WordMeanings({ value }: { value?: string }) {
           </span>
           <ChevronDown
             className={cn(
-              "text-muted-foreground size-4 transition-transform duration-300",
+              "text-muted-foreground size-4 transition-transform duration-200 ease-out",
               open && "rotate-180",
             )}
           />

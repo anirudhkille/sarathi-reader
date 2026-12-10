@@ -51,7 +51,7 @@ function SheetContent({
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
-          "bg-background fixed z-50 flex flex-col gap-4 shadow-lg transition duration-300 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0",
+          "bg-background fixed z-50 flex flex-col gap-4 shadow-lg transition-[transform,opacity] duration-300 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0",
           side === "right" &&
             "inset-y-0 right-0 h-full w-3/4 border-l data-ending-style:translate-x-8 data-starting-style:translate-x-8 sm:max-w-sm",
           side === "left" &&

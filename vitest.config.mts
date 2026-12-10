@@ -13,6 +13,7 @@ export default defineConfig({
     setupFiles: ["tests/unit/setup.ts"],
     restoreMocks: true,
     pool: "threads",
+    maxWorkers: 1,
     testTimeout: 15_000,
     hookTimeout: 15_000,
   },
