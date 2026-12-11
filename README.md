@@ -39,18 +39,19 @@ Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for canonical URLs, Open Graph
 
 ## Commands
 
-| Command              | Purpose                                                    |
-| -------------------- | ---------------------------------------------------------- |
-| `bun dev`            | Start the development server                               |
-| `bun run build-data` | Rebuild all normalized scripture data and the search index |
-| `bun run build`      | Production build                                           |
-| `bun run typecheck`  | TypeScript checks                                          |
-| `bun run lint`       | oxlint, including maximum file and function length         |
-| `bun run format`     | Prettier with Tailwind class sorting                       |
-| `bun run check`      | Typecheck, lint and formatting check                       |
-| `bun run test`       | Vitest unit, storage and data-integrity tests              |
-| `bun run test:e2e`   | Playwright desktop and mobile UI tests, including axe      |
-| `bun run test:all`   | Unit tests followed by the full browser suite              |
+| Command                  | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `bun dev`                | Start the development server                               |
+| `bun run build-data`     | Rebuild all normalized scripture data and the search index |
+| `bun run generate-icons` | Regenerate favicon and PWA icons from the SVG sources      |
+| `bun run build`          | Production build                                           |
+| `bun run typecheck`      | TypeScript checks                                          |
+| `bun run lint`           | oxlint, including maximum file and function length         |
+| `bun run format`         | Prettier with Tailwind class sorting                       |
+| `bun run check`          | Typecheck, lint and formatting check                       |
+| `bun run test`           | Vitest unit, storage and data-integrity tests              |
+| `bun run test:e2e`       | Playwright desktop and mobile UI tests, including axe      |
+| `bun run test:all`       | Unit tests followed by the full browser suite              |
 
 The browser suite starts its own dev server on port 3300 and uses the installed Chrome.
 It covers reading navigation, search, bookmarks and notes, settings persistence,
@@ -66,7 +67,9 @@ app/
   [scripture]/[...path]/page.tsx   Generic section/verse reader
   bookmarks/page.tsx               Saved verses
   search/page.tsx                  Full search
-  og/route.tsx                     Generated social image
+  og/route.tsx                     Generated social image for verses and sections
+  opengraph-image.tsx              Default site social image
+  twitter-image.tsx                Twitter card image
   manifest.ts, robots.ts, sitemap.ts
 components/                        Reader UI and shadcn/ui primitives
 lib/
@@ -78,6 +81,8 @@ data/                              Generated normalized JSON
 scripts/build-data.ts              Data pipeline entry point
 scripts/builders/                  One builder per scripture + search index
 scripts/data/                      Source URLs, IO, normalization helpers
+scripts/generate-icons.ts          Favicon and PWA icon generation
+assets/                            Icon sources and OG image font
 ```
 
 ### Adding a scripture
@@ -153,6 +158,14 @@ If you replace a translation, update `lib/translations.ts` and the author prefer
 - Reduced-motion support for page transitions and auto-scroll
 - Personalized reading settings, progress, bookmarks and notes are stored only in `localStorage`
 - PWA manifest and a small offline service worker; visited pages remain available offline
+
+## Author
+
+Built by [Anirudh Kille](https://www.anirudhkille.com/).
+
+- [Website](https://www.anirudhkille.com/)
+- [LinkedIn](https://www.linkedin.com/in/anirudh-kille)
+- [GitHub](https://github.com/anirudhkille)
 
 ## License
 

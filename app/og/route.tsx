@@ -1,7 +1,6 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { OgImage } from "@/components/og-image";
+import { loadOgFont } from "@/lib/og-font";
 import { scriptureAccentHex } from "@/lib/palette";
 
 export const runtime = "nodejs";
@@ -10,15 +9,6 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const DEFAULT_ACCENT = scriptureAccentHex["oklch(0.65 0.17 50)"];
-
-let fontPromise: Promise<Buffer> | null = null;
-
-function loadFont() {
-  fontPromise ??= fs.readFile(
-    path.join(process.cwd(), "assets", "NotoSerifDevanagari-Regular.ttf"),
-  );
-  return fontPromise;
-}
 
 function clip(value: string | null, max: number) {
   const clean = (value ?? "").replace(/\s+/g, " ").trim();
@@ -36,7 +26,7 @@ export async function GET(request: Request) {
   const line = clip(searchParams.get("line"), 118) || "॥ शान्तिः ॥";
   const subtitle = clip(searchParams.get("subtitle"), 90);
   const accent = resolveAccent(searchParams.get("accent"));
-  const font = await loadFont();
+  const font = await loadOgFont();
 
   return new ImageResponse(
     <OgImage label={label} line={line} subtitle={subtitle} accent={accent} />,

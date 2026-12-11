@@ -6,6 +6,7 @@ import { getLibrary } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Search",
   description: "Search every verse across the Sarathi library.",
+  alternates: { canonical: "/search" },
 };
 
 function SearchFallback() {

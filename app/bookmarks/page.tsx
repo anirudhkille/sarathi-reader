@@ -5,6 +5,7 @@ import { getLibrary } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Bookmarks",
   description: "Verses you have saved across the Sarathi library.",
+  alternates: { canonical: "/bookmarks" },
 };
 
 export default function BookmarksPage() {

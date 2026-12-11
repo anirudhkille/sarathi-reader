@@ -1,9 +1,19 @@
 /* Sarathi service worker: offline shell plus a cache-first runtime for pages. */
-const VERSION = "sarathi-v1";
+const VERSION = "sarathi-v2";
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
-const CORE = ["/", "/bhagavad-gita", "/search", "/bookmarks", "/icon.svg"];
+const CORE = [
+  "/",
+  "/bhagavad-gita",
+  "/search",
+  "/bookmarks",
+  "/icon.svg",
+  "/favicon.ico",
+  "/apple-icon.png",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -68,6 +78,8 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.endsWith(".svg") ||
+    url.pathname.endsWith(".png") ||
+    url.pathname.endsWith(".ico") ||
     url.pathname.endsWith(".woff2")
   ) {
     event.respondWith(cacheFirst(request));

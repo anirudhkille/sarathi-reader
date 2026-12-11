@@ -24,6 +24,7 @@ const devanagari = Noto_Serif_Devanagari({
   weight: ["400", "600"],
   variable: "--font-devanagari",
   display: "swap",
+  preload: false,
 });
 
 import { paperPalette } from "@/lib/palette";
@@ -39,23 +40,49 @@ export const metadata: Metadata = {
   description:
     "Read the Bhagavad Gita, Ashtavakra Gita, Hanuman Chalisa and Ramcharitmanas with Sanskrit or Awadhi text, transliteration, translations and word meanings.",
   applicationName: "Sarathi",
-  authors: [{ name: "Sarathi" }],
+  authors: [{ name: "Anirudh Kille", url: "https://www.anirudhkille.com/" }],
+  creator: "Anirudh Kille",
+  publisher: "Anirudh Kille",
+  category: "books",
   keywords: [
     "Bhagavad Gita",
     "Ashtavakra Gita",
     "Hanuman Chalisa",
     "Ramcharitmanas",
     "Sanskrit",
+    "Awadhi",
     "scripture reader",
     "reading",
   ],
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Sarathi",
+    statusBarStyle: "default",
+  },
   openGraph: {
     type: "website",
     siteName: "Sarathi",
     title: "Sarathi Reader",
     description:
       "Read four Sanskrit and Awadhi texts with transliteration, translations and word meanings.",
-    url: "/",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
@@ -63,11 +90,6 @@ export const metadata: Metadata = {
     description:
       "Read four Sanskrit and Awadhi texts with transliteration, translations and word meanings.",
   },
-  icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
-  },
-  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -88,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${literata.variable} ${devanagari.variable}`}
     >
-      <body className="flex min-h-svh flex-col">
+      <body className="relative isolate flex min-h-svh flex-col">
         <a
           href="#main-content"
           className="bg-primary text-primary-foreground fixed top-3 left-3 z-[100] -translate-y-20 rounded-md px-4 py-2 text-sm font-medium shadow-lg transition-transform focus:translate-y-0"

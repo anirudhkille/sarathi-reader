@@ -36,10 +36,51 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-border/50 border-t">
-        <p className="text-muted-foreground mx-auto max-w-6xl px-6 py-4 text-[11px]">
-          Sanskrit and transliteration are public domain. Translation credits appear beneath each
-          verse.
-        </p>
+        <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-3 px-6 py-4 text-[11px] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Sanskrit and transliteration are public domain. Translation credits appear beneath each
+            verse.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              Built by{" "}
+              <a
+                href="https://www.anirudhkille.com/"
+                target="_blank"
+                rel="me noreferrer"
+                className="text-foreground underline-offset-4 hover:underline"
+              >
+                Anirudh Kille
+              </a>
+            </span>
+            <nav aria-label="Author links" className="flex gap-4">
+              <a
+                href="https://www.anirudhkille.com/"
+                target="_blank"
+                rel="me noreferrer"
+                className="hover:text-foreground underline-offset-4 hover:underline"
+              >
+                Website
+              </a>
+              <a
+                href="https://www.linkedin.com/in/anirudh-kille"
+                target="_blank"
+                rel="me noreferrer"
+                className="hover:text-foreground underline-offset-4 hover:underline"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/anirudhkille"
+                target="_blank"
+                rel="me noreferrer"
+                className="hover:text-foreground underline-offset-4 hover:underline"
+              >
+                GitHub
+              </a>
+            </nav>
+          </div>
+        </div>
       </div>
     </footer>
   );
