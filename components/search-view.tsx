@@ -18,7 +18,8 @@ export function SearchView({ scriptures }: { scriptures: { slug: string; title: 
   const [query, setQuery] = React.useState(searchParams.get("q") ?? "");
   const [filter, setFilter] = React.useState("all");
   const deferredQuery = React.useDeferredValue(query);
-  const { entries, loading, failed } = useSearchIndex();
+  const wantsSearch = deferredQuery.trim().length >= 2;
+  const { entries, loading, failed } = useSearchIndex(wantsSearch);
 
   const directMatch = React.useMemo(
     () => findDirectMatch(entries ?? [], parseVerseReference(deferredQuery)),

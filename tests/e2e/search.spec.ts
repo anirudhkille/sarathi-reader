@@ -1,6 +1,20 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("search", () => {
+  test("loads the search index only after a query is entered", async ({ page }) => {
+    const indexRequests: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("search-index.json")) indexRequests.push(request.url());
+    });
+
+    await page.goto("/search");
+    await page.waitForLoadState("networkidle");
+    expect(indexRequests).toHaveLength(0);
+
+    await page.getByRole("textbox", { name: "Search verses" }).fill("duty");
+    await expect.poll(() => indexRequests.length, { timeout: 30_000 }).toBeGreaterThan(0);
+  });
+
   test("jumps to a verse from a reference", async ({ page }) => {
     await page.goto("/search");
     await page.getByRole("textbox", { name: "Search verses" }).fill("2.47");
