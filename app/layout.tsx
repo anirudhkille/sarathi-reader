@@ -28,8 +28,7 @@ const devanagari = Noto_Serif_Devanagari({
 });
 
 import { paperPalette } from "@/lib/palette";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

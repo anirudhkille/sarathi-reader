@@ -35,7 +35,7 @@ bun run build
 bun start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for canonical URLs, Open Graph metadata, `robots.txt` and `sitemap.xml`.
+Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for canonical URLs, Open Graph metadata, `robots.txt` and `sitemap.xml`. Production falls back to `VERCEL_PROJECT_PRODUCTION_URL` and then `https://sarathi-reader.vercel.app`; development uses `http://localhost:3000` when none is set.
 
 ## Commands
 

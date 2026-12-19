@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllStaticPaths, getLibrary } from "@/lib/data";
 import { sectionHref, verseHref } from "@/lib/routes";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
