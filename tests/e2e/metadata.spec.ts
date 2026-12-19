@@ -57,6 +57,10 @@ test.describe("icons and social metadata", () => {
       "content",
       /twitter-image/,
     );
+    await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+      "content",
+      "YVOV12qqhJ2yZXp3RRA6HHk-_YDMHPn4Hvyq7b4JBAM",
+    );
 
     await page.goto("/bhagavad-gita/2/47");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

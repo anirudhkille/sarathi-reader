@@ -71,6 +71,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    google: "YVOV12qqhJ2yZXp3RRA6HHk-_YDMHPn4Hvyq7b4JBAM",
+  },
   appleWebApp: {
     capable: true,
     title: "Sarathi",
